@@ -48,3 +48,57 @@ Description: "URL till den auktorisationsserver (t.ex. OAuth 2.0-token-endpoint)
 Context: Endpoint
 * value[x] only url
 * valueUrl 1..1
+
+// --- Rangordning mellan ändpunkter (lånat från NDH) ---
+//
+// Same shape and meaning as NDH's base-ext-endpoint-rank
+// (http://hl7.org/fhir/us/ndh/StructureDefinition/base-ext-endpoint-rank):
+// a positiveInt on Endpoint. NDH is an R4 IG for the US realm, so it is not
+// a dependency of this IG; the extension is defined here with the same
+// structure instead. NDH leaves the order unstated; this IG says that 1 is
+// the most preferred.
+Extension: TKEndpointRank
+Id: tk-endpoint-rank
+Title: "Rangordning"
+Description: "Inbördes ordning mellan ändpunkter som kan användas för samma sak, t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två anslutningsvägar till samma system. 1 är den mest föredragna. Ordningen gäller bland de ändpunkter som en organisation listar (Organization.endpoint). Motsvarar NDH:s extension base-ext-endpoint-rank. Se REQ-END-9."
+Context: Endpoint
+* value[x] only positiveInt
+* valuePositiveInt 1..1
+* valuePositiveInt ^short = "1 = mest föredragen"
+
+// --- Verifieringsstatus (lånat från NDH) ---
+//
+// Same shape as NDH's base-ext-verification-status
+// (http://hl7.org/fhir/us/ndh/StructureDefinition/base-ext-verification-status),
+// with the same three codes in this IG's own code system (see
+// valuesets/VerificationStatus.fsh).
+Extension: TKEndpointVerificationStatus
+Id: tk-endpoint-verification-status
+Title: "Verifieringsstatus för ändpunkt"
+Description: "Anger om uppgifterna om ändpunkten är verifierade. Motsvarar NDH:s extension base-ext-verification-status och använder samma koder. Se REQ-END-10."
+Context: Endpoint
+* value[x] only CodeableConcept
+* valueCodeableConcept 1..1
+* valueCodeableConcept from TKVerificationStatusVS (extensible)
+
+// --- Aktör i en interoperabilitetsspecifikation ---
+//
+// Names the role (actor) in an interoperability specification that the API
+// on this payload plays, as a canonical reference to the actor's definition:
+// an ActorDefinition, or a CapabilityStatement in IGs that define their
+// actors that way (most R4 IGs, e.g. the EU Health Data API IG's
+// http://hl7.eu/fhir/health-data-api/CapabilityStatement/resource-access-provider-eu-api).
+// Complements TKEndpointPayloadProfile, which names the specification
+// itself, in the way NDH's base-ext-endpoint-ihe-specific-connection-type
+// refines Endpoint.connectionType. Versioned like the other canonical
+// references in this IG (REQ-MDL-9).
+Extension: TKEndpointPayloadActor
+Id: tk-endpoint-payload-actor
+Title: "Aktör (payload actor)"
+Description: "Kanonisk URL med version (url|version) till den aktör i en interoperabilitetsspecifikation som API:et på denna nyttolast uppfyller, t.ex. en ActorDefinition eller en CapabilityStatement som beskriver aktören. Kan upprepas om API:et uppfyller flera aktörer. Se REQ-END-11."
+Context: Endpoint.payload
+* value[x] only canonical
+* valueCanonical 1..1
+* valueCanonical only Canonical(ActorDefinition or CapabilityStatement)
+* valueCanonical obeys tk-canonical-versioned
+* valueCanonical ^short = "Kanonisk URL med version (url|version) till aktörens definition"
