@@ -3,7 +3,7 @@ Tabellen sammanfattar vilka interaktioner och sökparametrar varje resurs stödj
 | Resurs/Profil | Interaktion | Sökparametrar | Exponering |
 |----------------|-------------|----------------|------------|
 | [TKOrganization](StructureDefinition-tk-organization.html) | read, search-type (externt); create, update (endast internt) | `identifier` ("logisk adress": HSA-id eller organisationsnummer, se REQ-ORG-5/6, REQ-SRCH-5), `name`, `_id`, `_lastUpdated`, `active`, `partof`; `_include=Organization:endpoint`; `_history` | [TKSearchAPI](CapabilityStatement-tk-search-api.html) externt, [TKAdminAPI](CapabilityStatement-tk-admin-api.html) internt |
-| [TKEndpoint](StructureDefinition-tk-endpoint.html) | read, search-type (externt); create, update (endast internt) | `organization` (standard, "förvaltar"), [`listed-by`](SearchParameter-tk-endpoint-listed-by.html) (egen, "har"), `status`, [`implements`](SearchParameter-tk-endpoint-implements.html) (stödd interoperabilitetsspecifikation), `identifier`, `_id`, `_lastUpdated`; `_history` | [TKSearchAPI](CapabilityStatement-tk-search-api.html) externt, [TKAdminAPI](CapabilityStatement-tk-admin-api.html) internt |
+| [TKEndpoint](StructureDefinition-tk-endpoint.html) | read, search-type (externt); create, update (endast internt) | `organization` (standard, "förvaltar"), [`listed-by`](SearchParameter-tk-endpoint-listed-by.html) (egen, "har"), `status`, [`implements`](SearchParameter-tk-endpoint-implements.html) (stödd interoperabilitetsspecifikation), [`actor`](SearchParameter-tk-endpoint-actor.html) (aktör i en specifikation), `identifier`, `_id`, `_lastUpdated`; `_history` | [TKSearchAPI](CapabilityStatement-tk-search-api.html) externt, [TKAdminAPI](CapabilityStatement-tk-admin-api.html) internt |
 | `CapabilityStatement` ([TKAPISpecificationCapability](StructureDefinition-tk-api-specification-capability.html) / [TKAPIInstance](StructureDefinition-tk-api-instance.html)) | read, search-type (externt); create, update (endast internt) | `url`, `version`, `date`, [`kind`](SearchParameter-tk-capabilitystatement-kind.html), [`instantiates`](SearchParameter-tk-capabilitystatement-instantiates.html), `_id`, `_lastUpdated` | [TKSearchAPI](CapabilityStatement-tk-search-api.html) externt, [TKAdminAPI](CapabilityStatement-tk-admin-api.html) internt |
 | [TKProvenance](StructureDefinition-tk-provenance.html) | read, search-type | `target` | Endast [TKAdminAPI](CapabilityStatement-tk-admin-api.html) (internt) |
 
@@ -194,15 +194,37 @@ GET [base]/Organization?identifier=urn:oid:1.2.752.29.4.19|SE2321000016-1003&_in
 - Servern filtrerar inte på giltighetsperiod (REQ-SRCH-8). En ändpunkt kan
   användas om `status = active` och aktuell tidpunkt ligger inom `period`.
 
+
+---
+
+### Flera ändpunkter för samma sak
+
+En organisation kan lista flera ändpunkter som kan användas för samma sak,
+t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två
+anslutningsvägar till samma system. Ändpunkternas inbördes ordning anges med
+extensionen [TKEndpointRank](StructureDefinition-tk-endpoint-rank.html), där
+1 är den mest föredragna (REQ-END-9). Klienten
+
+1. hämtar organisationens ändpunkter, t.ex. med
+   `GET [base]/Endpoint?listed-by=Organization/[id]&status=active`,
+2. behåller de ändpunkter den kan använda, efter `connectionType`,
+   `payload` och aktör, och vars `period` gäller nu,
+3. väljer den med lägst rang. Ändpunkter utan rang kommer efter dem som har
+   rang.
+
+Servern sorterar inte på rang; det gör klienten.
+
 ---
 
 ### Kanoniska referenser och versioner
 
-`CapabilityStatement.instantiates` och extensionen
-[TKEndpointPayloadProfile](StructureDefinition-tk-endpoint-payload-profile.html)
+`CapabilityStatement.instantiates` och extensionerna
+[TKEndpointPayloadProfile](StructureDefinition-tk-endpoint-payload-profile.html) och
+[TKEndpointPayloadActor](StructureDefinition-tk-endpoint-payload-actor.html)
 är av datatypen `canonical`. Sökparametrarna
-[`instantiates`](SearchParameter-tk-capabilitystatement-instantiates.html) och
-[`implements`](SearchParameter-tk-endpoint-implements.html) är därför av typen
+[`instantiates`](SearchParameter-tk-capabilitystatement-instantiates.html),
+[`implements`](SearchParameter-tk-endpoint-implements.html) och
+[`actor`](SearchParameter-tk-endpoint-actor.html) är därför av typen
 `reference`, som FHIR använder för sökning på kanoniska referenser
 (REQ-SRCH-6):
 
@@ -215,6 +237,7 @@ GET [base]/Organization?identifier=urn:oid:1.2.752.29.4.19|SE2321000016-1003&_in
 ```
 GET [base]/CapabilityStatement?kind=instance&instantiates=https://fhir.inera.se/ig/patientinformation/ImplementationGuide/inera.patientinformation
 GET [base]/Endpoint?implements=https://fhir.inera.se/ig/patientinformation/ImplementationGuide/inera.patientinformation|1.0.0
+GET [base]/Endpoint?actor=http://hl7.eu/fhir/health-data-api/CapabilityStatement/resource-access-provider-eu-api
 ```
 
 Flera versioner av samma API-specifikation får finnas samtidigt.

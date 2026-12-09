@@ -75,11 +75,12 @@ Description: "Formell kravkatalog för tjänstekatalogen, med spårning från kr
 * statement[=].satisfiedBy[+] = "https://fhir.inera.se/ig/tjanstekatalog/CapabilityStatement/tk-admin-api"
 
 * statement[+].key = "REQ-SRCH-6"
-* statement[=].label = "Sökning på kanoniska referenser (instantiates, implements)"
+* statement[=].label = "Sökning på kanoniska referenser (instantiates, implements, actor)"
 * statement[=].conformance[0] = #SHALL
-* statement[=].requirement = "Sökparametrarna `instantiates` (CapabilityStatement) och `implements` (Endpoint) är av typen `reference` och SKA godta en kanonisk URL, som matchar alla versioner (även referenser utan version), och `url|version`, som endast matchar den angivna versionen. Literala referenser (`CapabilityStatement/[id]`) stöds inte. Kedjad sökning krävs inte."
+* statement[=].requirement = "Sökparametrarna `instantiates` (CapabilityStatement), `implements` och `actor` (Endpoint) är av typen `reference` och SKA godta en kanonisk URL, som matchar alla versioner (även referenser utan version), och `url|version`, som endast matchar den angivna versionen. Literala referenser (`CapabilityStatement/[id]`) stöds inte. Kedjad sökning krävs inte."
 * statement[=].satisfiedBy[0] = "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-capabilitystatement-instantiates"
 * statement[=].satisfiedBy[+] = "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-implements"
+* statement[=].satisfiedBy[+] = "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor"
 
 * statement[+].key = "REQ-SRCH-7"
 * statement[=].label = "Felregistrerade ändpunkter"
@@ -100,6 +101,12 @@ Description: "Formell kravkatalog för tjänstekatalogen, med spårning från kr
 * statement[=].conformance[0] = #SHALL
 * statement[=].requirement = "Sök-API:t SKA stödja de sökparametrar som deklareras i TKSearchAPI, inklusive `_id`, `_lastUpdated`, `partof` och `active` på Organization, `_include=Organization:endpoint` (logisk adress till ändpunkter i ett anrop) samt `_count` och sidindelning. Strängparametern `name` SKA stödja modifierarna `:contains` och `:exact`. Konventionerna följer IHE mCSD (ITI-90)."
 * statement[=].satisfiedBy[0] = "https://fhir.inera.se/ig/tjanstekatalog/CapabilityStatement/tk-search-api"
+
+* statement[+].key = "REQ-SRCH-10"
+* statement[=].label = "Sök ändpunkter efter aktör"
+* statement[=].conformance[0] = #SHOULD
+* statement[=].requirement = "Servern BÖR stödja sökning av `Endpoint` efter aktör i en interoperabilitetsspecifikation (`actor`), med samma matchning av kanoniska referenser som `implements` (REQ-SRCH-6)."
+* statement[=].satisfiedBy[0] = "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor"
 
 // --- REQ-END: attribut på Ändpunkt ---
 
@@ -151,6 +158,26 @@ Description: "Formell kravkatalog för tjänstekatalogen, med spårning från kr
 * statement[=].conformance[0] = #SHALL
 * statement[=].requirement = "Minst ett protokoll som ändpunkten stödjer SKA anges."
 * statement[=].satisfiedBy[0] = "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint"
+
+* statement[+].key = "REQ-END-9"
+* statement[=].label = "Rangordning mellan ändpunkter"
+* statement[=].conformance[0] = #SHOULD
+* statement[=].conditionality = true
+* statement[=].requirement = "Om en organisation listar flera ändpunkter som kan användas för samma sak, t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två anslutningsvägar till samma system, BÖR deras inbördes ordning anges som rang, där 1 är den mest föredragna. En klient som kan använda flera av ändpunkterna BÖR välja den med lägst rang. Ändpunkter utan rang kommer efter dem som har rang. Rangen är en egenskap hos ändpunkten och gäller därför i varje organisation som listar den."
+* statement[=].satisfiedBy[0] = "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank"
+
+* statement[+].key = "REQ-END-10"
+* statement[=].label = "Verifieringsstatus"
+* statement[=].conformance[0] = #MAY
+* statement[=].requirement = "Om uppgifterna om ändpunkten är verifierade FÅR anges med en kod från TKVerificationStatusVS (samma koder som NDH). Vad en verifiering omfattar och vem som gör den är inte fastställt; kravet kan skärpas när det är det."
+* statement[=].satisfiedBy[0] = "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status"
+
+* statement[+].key = "REQ-END-11"
+* statement[=].label = "Aktör i en interoperabilitetsspecifikation"
+* statement[=].conformance[0] = #SHOULD
+* statement[=].conditionality = true
+* statement[=].requirement = "Om en interoperabilitetsspecifikation som ändpunktens API följer definierar aktörer BÖR den eller de aktörer API:et uppfyller anges på `Endpoint.payload`, som kanonisk URL med version (`url|version`) till aktörens ActorDefinition eller, i IG:er som beskriver aktörer så, CapabilityStatement."
+* statement[=].satisfiedBy[0] = "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor"
 
 // --- REQ-ORG: attribut och relationer på Organisation ---
 

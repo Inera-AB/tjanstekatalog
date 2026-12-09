@@ -95,6 +95,34 @@ anpassats och adopterats här.
   definierar ingen kontrollerad vokabulär för attributet. Se REQ-END-6,
   REQ-END-7.
 
+- **Rang, verifieringsstatus och aktör är utökningar.** Informationsunderlaget
+  har inga motsvarande attribut. Rang och verifieringsstatus är lånade från
+  [HL7 US National Directory (NDH)](https://hl7.org/fhir/us/ndh/StructureDefinition-ndh-ndapi-Endpoint.html),
+  med samma struktur och, för verifieringsstatus, samma koder. NDH är en
+  R4-IG för USA och är inte ett beroende till denna IG, så extensionerna
+  definieras här:
+  - [`TKEndpointRank`](StructureDefinition-tk-endpoint-rank.html) motsvarar
+    `base-ext-endpoint-rank`. NDH anger inte vilket håll ordningen går; här
+    är 1 den mest föredragna. Rangen sitter på ändpunkten, som i NDH, och
+    gäller därför i varje organisation som listar den. Behöver två
+    organisationer olika ordning för samma ändpunkt räcker det inte, och då
+    får rangen flyttas till referensen i `Organization.endpoint`.
+  - [`TKEndpointVerificationStatus`](StructureDefinition-tk-endpoint-verification-status.html)
+    motsvarar `base-ext-verification-status`, med koderna i
+    [TKVerificationStatusVS](ValueSet-tk-verification-status.html). NDH kräver
+    den (1..1); här är den frivillig tills det är bestämt vad en verifiering
+    omfattar och vem som gör den.
+  - [`TKEndpointPayloadActor`](StructureDefinition-tk-endpoint-payload-actor.html)
+    pekar ut aktören i en interoperabilitetsspecifikation, på samma sätt som
+    NDH:s `base-ext-endpoint-ihe-specific-connection-type` preciserar
+    `connectionType`. Den sitter på `Endpoint.payload`, bredvid
+    `TKEndpointPayloadProfile`, eftersom samma ändpunkt kan tillgängliggöra
+    flera API:er med olika aktörer. Värdet är en `canonical` till en
+    `ActorDefinition` eller, i IG:er som beskriver aktörer så (de flesta
+    R4-IG:er), en `CapabilityStatement`, t.ex.
+    `http://hl7.eu/fhir/health-data-api/CapabilityStatement/resource-access-provider-eu-api|1.0.0`.
+    Den anges med version, som övriga kanoniska referenser (REQ-MDL-9).
+
 - **Organisationsnummer-systemets URI är valt för att matcha EHM.**
   Identifierarsystemet för `Organisation.organisationsnummer`
   (`urn:oid:2.5.4.97`, se `aliases.fsh`) är hämtat från
@@ -317,6 +345,9 @@ maskinläsbara motsvarigheten (`Requirements.statement.satisfiedBy`).
 | urlTillAuktorisationsserver | 0..1 | [TKEndpointAuthorizationServerUrl](StructureDefinition-tk-endpoint-authorization-server-url.html) (extension) | REQ-END-7 |
 | *(förvaltar)* | 1..1 | [TKEndpoint.managingOrganization](StructureDefinition-tk-endpoint.html) | Relation till Organisation. REQ-ORG-4 |
 | *(tillgängliggör → API → följer → API-specifikation)* | 0..* | [TKEndpoint.payload](StructureDefinition-tk-endpoint.html) + [TKEndpointPayloadProfile](StructureDefinition-tk-endpoint-payload-profile.html) | Se avsteg ovan. REQ-MDL-3, REQ-SRCH-3 |
+| *(aktör)* | 0..* | [TKEndpoint.payload](StructureDefinition-tk-endpoint.html) + [TKEndpointPayloadActor](StructureDefinition-tk-endpoint-payload-actor.html) (extension) | Utökning: aktören i specifikationen som API:et uppfyller. REQ-END-11, REQ-SRCH-10 |
+| *(rang)* | 0..1 | [TKEndpointRank](StructureDefinition-tk-endpoint-rank.html) (extension) | Utökning, lånad från NDH. REQ-END-9 |
+| *(verifieringsstatus)* | 0..1 | [TKEndpointVerificationStatus](StructureDefinition-tk-endpoint-verification-status.html) (extension) | Utökning, lånad från NDH. REQ-END-10 |
 
 #### Organisation → [TKOrganization](StructureDefinition-tk-organization.html)
 

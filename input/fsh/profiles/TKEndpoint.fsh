@@ -87,6 +87,19 @@ efter ändpunkter en organisation *förvaltar* med standardparametern
 * extension[authorizationServerUrl] ^mapping.identity = "req"
 * extension[authorizationServerUrl] ^mapping.map = "REQ-END-7"
 
+// Rangordning bland ändpunkter för samma sak (extension, lånad från NDH,
+// se EndpointExtensions.fsh)
+* extension contains TKEndpointRank named rank 0..1 MS
+* extension[rank] ^mapping.identity = "req"
+* extension[rank] ^mapping.map = "REQ-END-9"
+
+// Verifieringsstatus (extension, lånad från NDH, se EndpointExtensions.fsh).
+// NDH kräver den (1..1); här är den frivillig tills det är bestämt vad en
+// verifiering omfattar.
+* extension contains TKEndpointVerificationStatus named verificationStatus 0..1 MS
+* extension[verificationStatus] ^mapping.identity = "req"
+* extension[verificationStatus] ^mapping.map = "REQ-END-10"
+
 // "tillgängliggör" API / "följer" API-specifikation: varje payload
 // representerar ett API som ändpunkten tillgängliggör; TKEndpointPayloadProfile
 // namnger den/de interoperabilitetsspecifikation(er) (API-specifikation) som
@@ -100,6 +113,9 @@ efter ändpunkter en organisation *förvaltar* med standardparametern
 * payload.extension contains TKEndpointPayloadProfile named supportedProfile 0..* MS
 * payload.extension[supportedProfile] ^mapping.identity = "req"
 * payload.extension[supportedProfile] ^mapping.map = "REQ-SRCH-3, REQ-MDL-3"
+* payload.extension contains TKEndpointPayloadActor named actor 0..* MS
+* payload.extension[actor] ^mapping.identity = "req"
+* payload.extension[actor] ^mapping.map = "REQ-END-11"
 
 // Inte en del av det ursprungliga informationsunderlaget: en extra
 // identifierarslice som bär E-hälsomyndighetens (EHM) eget logiska id för
