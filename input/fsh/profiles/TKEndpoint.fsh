@@ -22,7 +22,7 @@ efter ändpunkter en organisation *förvaltar* med standardparametern
 """
 
 * ^status = #draft
-* ^version = "0.1.0"
+* ^version = "0.3.0"
 * ^identifier.value = "TKEndpoint"
 * ^date = "2026-09-08"
 * ^publisher = "Inera AB"
