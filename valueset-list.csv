@@ -1,3 +1,4 @@
 URL,Version,Status,OIDs,Name,Title,Description,Uses,Used,Sources
 https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-api-specification-category,0.2.0,draft,,TKAPISpecificationCategoryVS,Kategorier för API-specifikationer,"Värden för API-specifikation.kategori. Extensible-bindning: använd en kod härifrån när någon passar, annars får en annan kod eller text anges.",,"Internal"
 https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-endpoint-security-method,0.2.0,draft,,TKEndpointSecurityMethodVS,Säkerhetsmetoder för tekniska ändpunkter,"Tillåtna värden för Ändpunkt.säkerhetsmetod. Exempelbindning (example) i detta utkast — se REQ-END-6.",,"Internal"
+https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status,0.2.0,draft,,TKVerificationStatusVS,Verifieringsstatus (värdemängd),"Värden för verifieringsstatus. Extensible-bindning: använd en kod härifrån när någon passar.",,"Internal"

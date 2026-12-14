@@ -11,7 +11,9 @@ Exempelregionen (urn:oid:1.2.752.29.4.19#HSA-id#SE2321000016-1003)
 | | |
 | :--- | :--- |
 | Annat id: | [Organisationsnummer](NamingSystem-organisationsnummer.md)/2321000016 |
-| Endpoint: | [Exempelregionens patientinformations-API (HL7 FHIR): https://api.exempelregionen.se/patientinformation/fhir](Endpoint-TKEndpointExample.md) |
+| Endpoint: | * [Exempelregionens patientinformations-API (HL7 FHIR): https://api.exempelregionen.se/patientinformation/fhir](Endpoint-TKEndpointExample.md)
+* [Exempelregionens patientinformation enligt EU Health Data API (HL7 FHIR): https://api.exempelregionen.se/eu-health-data/fhir](Endpoint-TKEndpointEuApiExample.md)
+ |
 
 
 
@@ -35,6 +37,9 @@ Exempelregionen (urn:oid:1.2.752.29.4.19#HSA-id#SE2321000016-1003)
   "name" : "Exempelregionen",
   "endpoint" : [{
     "reference" : "Endpoint/TKEndpointExample"
+  },
+  {
+    "reference" : "Endpoint/TKEndpointEuApiExample"
   }]
 }
 

@@ -5,7 +5,7 @@
 **Användningar:**
 
 * Referera till denna Profil: [Tillgängliggörande ändpunkt](StructureDefinition-tk-api-instance-endpoint.md), [Tjänstekatalogen Organization](StructureDefinition-tk-organization.md) and [Tjänstekatalogen Provenance](StructureDefinition-tk-provenance.md)
-* Exempel för denna Profil: [Exempelregionens patientinformations-API](Endpoint-TKEndpointExample.md)
+* Exempel för denna Profil: [Exempelregionens patientinformation enligt EU Health Data API](Endpoint-TKEndpointEuApiExample.md) and [Exempelregionens patientinformations-API](Endpoint-TKEndpointExample.md)
 * CapabilityStatements som använder denna Profil: [Tjänstekatalogen: administrativt API](CapabilityStatement-tk-admin-api.md) and [Tjänstekatalogen: sök-API (externt)](CapabilityStatement-tk-search-api.md)
 
 Du kan också kontrollera [användningar i FHIR IG-statistiken](https://packages2.fhir.org/xig/resource/inera.infra.tjanstekatalog|current/StructureDefinition/StructureDefinition-tk-endpoint.json)
@@ -167,6 +167,38 @@ Andra representationer av profilen: [CSV](../StructureDefinition-tk-endpoint.csv
       }]
     },
     {
+      "id" : "Endpoint.extension:rank",
+      "path" : "Endpoint.extension",
+      "sliceName" : "rank",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank"]
+      }],
+      "mustSupport" : true,
+      "mapping" : [{
+        "identity" : "req",
+        "map" : "REQ-END-9"
+      }]
+    },
+    {
+      "id" : "Endpoint.extension:verificationStatus",
+      "path" : "Endpoint.extension",
+      "sliceName" : "verificationStatus",
+      "min" : 0,
+      "max" : "1",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status"]
+      }],
+      "mustSupport" : true,
+      "mapping" : [{
+        "identity" : "req",
+        "map" : "REQ-END-10"
+      }]
+    },
+    {
       "id" : "Endpoint.identifier",
       "path" : "Endpoint.identifier",
       "slicing" : {
@@ -299,6 +331,22 @@ Andra representationer av profilen: [CSV](../StructureDefinition-tk-endpoint.csv
       "mapping" : [{
         "identity" : "req",
         "map" : "REQ-SRCH-3, REQ-MDL-3"
+      }]
+    },
+    {
+      "id" : "Endpoint.payload.extension:actor",
+      "path" : "Endpoint.payload.extension",
+      "sliceName" : "actor",
+      "min" : 0,
+      "max" : "*",
+      "type" : [{
+        "code" : "Extension",
+        "profile" : ["https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor"]
+      }],
+      "mustSupport" : true,
+      "mapping" : [{
+        "identity" : "req",
+        "map" : "REQ-END-11"
       }]
     },
     {

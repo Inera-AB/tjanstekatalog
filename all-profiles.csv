@@ -145,7 +145,7 @@ cpb-15cpb-3cpb-14","ele-1:All FHIR elements must have a @value or children {hasV
 ","Den/de API-specifikationer denna instans följer (""följer""), som url|version","Reference to a canonical URL of another CapabilityStatement that this software implements. This capability statement is a published API description that corresponds to a business service. The server may actually implement a subset of the capability statement it claims to implement, so the capability statement must specify the full capability details.","HL7 defines the following Services: [Terminology Service](http://hl7.org/fhir/R5/terminology-service.html).    
 
 Many [Implementation Guides](http://fhir.org/guides/registry) define additional services.","","","","","","","","",,,,,"",,,,"CapabilityStatement.instantiates",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
-tk-canonical-versioned:Referensen till API-specifikationen anger version: url|version, t.ex. https://example.org/spec|1.0.0. {matches('^[^|]+[|][^|]+$')}"
+tk-canonical-versioned:Den kanoniska referensen anger version: url|version, t.ex. https://example.org/spec|1.0.0. {matches('^[^|]+[|][^|]+$')}"
 "tk-api-instance","CapabilityStatement.imports","CapabilityStatement.imports","","","",0,*,"","","Y","canonical {[]} {[CanonicalType[http://hl7.org/fhir/StructureDefinition/CapabilityStatement|5.0.0]]}
 ","Canonical URL of another capability statement this adds to","Reference to a canonical URL of another CapabilityStatement that this software adds to. The capability statement automatically includes everything in the other statement, and it is not duplicated, though the server may repeat the same resources, interactions and operations to add additional details to them.","the contents of any directly or indirectly imported CapabilityStatements SHALL NOT overlap, i.e. they cannot refer to the same rest/resource, operations/name, searchparam/name, interaction/code, messaging/endpoint, document/mode pair.
 
@@ -1122,6 +1122,22 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","Value of extension","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R5/extensibility.html) for a list).","","","","","","","","","",,,,,"",,,,"Extension.value[x]",0,1,"ext-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
+"tk-endpoint-payload-actor","Extension","Extension","","","",0,*,"","","","null {[]} {[]}
+","Aktör (payload actor)","Kanonisk URL med version (url|version) till den aktör i en interoperabilitetsspecifikation som API:et på denna nyttolast uppfyller, t.ex. en ActorDefinition eller en CapabilityStatement som beskriver aktören. Kan upprepas om API:et uppfyller flera aktörer. Se REQ-END-11.","","","","","","","","","",,,,,"",,,,"Extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint-payload-actor","Extension.id","Extension.id","","","",0,1,"","","","id {[]} {[]}
+","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"ele-1
+",""
+"tk-endpoint-payload-actor","Extension.extension","Extension.extension","","","",0,0,"","","","Extension {[]} {[]}
+","Extension","An Extension","","","","","","","","","",,,,,"","value:url}
+","Extensions are always sliced by (at least) url",,"open","Element.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint-payload-actor","Extension.url","Extension.url","","","",1,1,"","","","uri {[]} {[]}
+","identifies the meaning of the extension","Source of the definition for the extension code - a logical name or a URL.","The definition may point directly to a computable or human-readable definition of the extensibility codes, or it may be a logical URI as declared in some other specification. The definition SHALL be a URI for the Structure Definition defining the extension.","","","","<valueUri xmlns=""http://hl7.org/fhir"" value=""https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor""/>","","","","",,,,,"",,,,"Extension.url",1,1,"",""
+"tk-endpoint-payload-actor","Extension.value[x]","Extension.value[x]","","","",1,1,"","","","canonical {[]} {[CanonicalType[http://hl7.org/fhir/StructureDefinition/ActorDefinition], CanonicalType[http://hl7.org/fhir/StructureDefinition/CapabilityStatement]]}
+","Kanonisk URL med version (url|version) till aktörens definition","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R5/extensibility.html) for a list).","","","","","","","","","",,,,,"",,,,"Extension.value[x]",0,1,"ext-1
+","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+tk-canonical-versioned:Den kanoniska referensen anger version: url|version, t.ex. https://example.org/spec|1.0.0. {matches('^[^|]+[|][^|]+$')}"
 "tk-endpoint-payload-profile","Extension","Extension","","","",0,*,"","","","null {[]} {[]}
 ","Stödd specifikation (payload profile)","Kanonisk URL för en interoperabilitetsspecifikation (t.ex. en FHIR IG eller profil) som denna nyttolast/API stödjer. Motsvarar det kommande elementet Endpoint.payload.profile. Kan upprepas om nyttolasten stödjer flera specifikationer eller versioner.","","","","","","","","","",,,,,"",,,,"Extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
@@ -1137,7 +1153,23 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 "tk-endpoint-payload-profile","Extension.value[x]","Extension.value[x]","","","",1,1,"","","","canonical {[]} {[]}
 ","Kanonisk URL med version (url|version) till den stödda interoperabilitetsspecifikationen, se REQ-MDL-9","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R5/extensibility.html) for a list).","","","","","","","","","",,,,,"",,,,"Extension.value[x]",0,1,"ext-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
-tk-canonical-versioned:Referensen till API-specifikationen anger version: url|version, t.ex. https://example.org/spec|1.0.0. {matches('^[^|]+[|][^|]+$')}"
+tk-canonical-versioned:Den kanoniska referensen anger version: url|version, t.ex. https://example.org/spec|1.0.0. {matches('^[^|]+[|][^|]+$')}"
+"tk-endpoint-rank","Extension","Extension","","","",0,*,"","","","null {[]} {[]}
+","Rangordning","Inbördes ordning mellan ändpunkter som kan användas för samma sak, t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två anslutningsvägar till samma system. 1 är den mest föredragna. Ordningen gäller bland de ändpunkter som en organisation listar (Organization.endpoint). Motsvarar NDH:s extension base-ext-endpoint-rank. Se REQ-END-9.","","","","","","","","","",,,,,"",,,,"Extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint-rank","Extension.id","Extension.id","","","",0,1,"","","","id {[]} {[]}
+","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"ele-1
+",""
+"tk-endpoint-rank","Extension.extension","Extension.extension","","","",0,0,"","","","Extension {[]} {[]}
+","Extension","An Extension","","","","","","","","","",,,,,"","value:url}
+","Extensions are always sliced by (at least) url",,"open","Element.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint-rank","Extension.url","Extension.url","","","",1,1,"","","","uri {[]} {[]}
+","identifies the meaning of the extension","Source of the definition for the extension code - a logical name or a URL.","The definition may point directly to a computable or human-readable definition of the extensibility codes, or it may be a logical URI as declared in some other specification. The definition SHALL be a URI for the Structure Definition defining the extension.","","","","<valueUri xmlns=""http://hl7.org/fhir"" value=""https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank""/>","","","","",,,,,"",,,,"Extension.url",1,1,"",""
+"tk-endpoint-rank","Extension.value[x]","Extension.value[x]","","","",1,1,"","","","positiveInt {[]} {[]}
+","1 = mest föredragen","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R5/extensibility.html) for a list).","","","","","","","","","",,,,,"",,,,"Extension.value[x]",0,1,"ext-1
+","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"
 "tk-endpoint-security-method","Extension","Extension","","","",0,*,"","","","null {[]} {[]}
 ","Säkerhetsmetod","Anger vilken säkerhetsmetod som skyddar åtkomst till ändpunkten (Ändpunkt.säkerhetsmetod i informationsunderlaget). Basresursen Endpoint saknar ett eget element för detta i R5.","","","","","","","","","",,,,,"",,,,"Extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
@@ -1152,6 +1184,22 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ","identifies the meaning of the extension","Source of the definition for the extension code - a logical name or a URL.","The definition may point directly to a computable or human-readable definition of the extensibility codes, or it may be a logical URI as declared in some other specification. The definition SHALL be a URI for the Structure Definition defining the extension.","","","","<valueUri xmlns=""http://hl7.org/fhir"" value=""https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method""/>","","","","",,,,,"",,,,"Extension.url",1,1,"",""
 "tk-endpoint-security-method","Extension.value[x]","Extension.value[x]","","","",1,1,"","","","CodeableConcept {[]} {[]}
 ","Value of extension","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R5/extensibility.html) for a list).","","","","","","","","","",,"example","","https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-endpoint-security-method","",,,,"Extension.value[x]",0,1,"ext-1
+","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+"
+"tk-endpoint-verification-status","Extension","Extension","","","",0,*,"","","","null {[]} {[]}
+","Verifieringsstatus för ändpunkt","Anger om uppgifterna om ändpunkten är verifierade. Motsvarar NDH:s extension base-ext-verification-status och använder samma koder. Se REQ-END-10.","","","","","","","","","",,,,,"",,,,"Extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint-verification-status","Extension.id","Extension.id","","","",0,1,"","","","id {[]} {[]}
+","Unique id for inter-element referencing","Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.","","","","","","","","","",,,,,"",,,,"Element.id",0,1,"ele-1
+",""
+"tk-endpoint-verification-status","Extension.extension","Extension.extension","","","",0,0,"","","","Extension {[]} {[]}
+","Extension","An Extension","","","","","","","","","",,,,,"","value:url}
+","Extensions are always sliced by (at least) url",,"open","Element.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint-verification-status","Extension.url","Extension.url","","","",1,1,"","","","uri {[]} {[]}
+","identifies the meaning of the extension","Source of the definition for the extension code - a logical name or a URL.","The definition may point directly to a computable or human-readable definition of the extensibility codes, or it may be a logical URI as declared in some other specification. The definition SHALL be a URI for the Structure Definition defining the extension.","","","","<valueUri xmlns=""http://hl7.org/fhir"" value=""https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status""/>","","","","",,,,,"",,,,"Extension.url",1,1,"",""
+"tk-endpoint-verification-status","Extension.value[x]","Extension.value[x]","","","",1,1,"","","","CodeableConcept {[]} {[]}
+","Value of extension","Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R5/extensibility.html) for a list).","","","","","","","","","",,"extensible","","https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status","",,,,"Extension.value[x]",0,1,"ext-1
 ","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 "
 "tk-endpoint","Endpoint","Endpoint","","","",0,*,"","","","null {[]} {[]}
@@ -1186,6 +1234,12 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "tk-endpoint","Endpoint.extension:authorizationServerUrl","Endpoint.extension","authorizationServerUrl","","",0,1,"Y","","","Extension {[CanonicalType[https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-authorization-server-url]]} {[]}
 ","URL till auktorisationsserver","URL till den auktorisationsserver (t.ex. OAuth 2.0-token-endpoint) som klienter ska använda för att erhålla åtkomst till ändpunkten (Ändpunkt.urlTillAuktorisationsserver i informationsunderlaget). Relevant framför allt när Ändpunkt.säkerhetsmetod anger en OAuth 2.0-baserad metod.","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint","Endpoint.extension:rank","Endpoint.extension","rank","","",0,1,"Y","","","Extension {[CanonicalType[https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank]]} {[]}
+","Rangordning","Inbördes ordning mellan ändpunkter som kan användas för samma sak, t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två anslutningsvägar till samma system. 1 är den mest föredragna. Ordningen gäller bland de ändpunkter som en organisation listar (Organization.endpoint). Motsvarar NDH:s extension base-ext-endpoint-rank. Se REQ-END-9.","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint","Endpoint.extension:verificationStatus","Endpoint.extension","verificationStatus","","",0,1,"Y","","","Extension {[CanonicalType[https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status]]} {[]}
+","Verifieringsstatus för ändpunkt","Anger om uppgifterna om ändpunkten är verifierade. Motsvarar NDH:s extension base-ext-verification-status och använder samma koder. Se REQ-END-10.","","","","","","","","","",,,,,"",,,,"DomainResource.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "tk-endpoint","Endpoint.modifierExtension","Endpoint.modifierExtension","","extensions
 user content","",0,*,"","Y","Y","Extension {[]} {[]}
@@ -1279,6 +1333,9 @@ ext-1:Must have either extensions or value[x], not both {extension.exists() != v
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "tk-endpoint","Endpoint.payload.extension:supportedProfile","Endpoint.payload.extension","supportedProfile","","",0,*,"Y","","","Extension {[CanonicalType[https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile]]} {[]}
 ","Stödd specifikation (payload profile)","Kanonisk URL för en interoperabilitetsspecifikation (t.ex. en FHIR IG eller profil) som denna nyttolast/API stödjer. Motsvarar det kommande elementet Endpoint.payload.profile. Kan upprepas om nyttolasten stödjer flera specifikationer eller versioner.","","","","","","","","","",,,,,"",,,,"Element.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
+ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
+"tk-endpoint","Endpoint.payload.extension:actor","Endpoint.payload.extension","actor","","",0,*,"Y","","","Extension {[CanonicalType[https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor]]} {[]}
+","Aktör (payload actor)","Kanonisk URL med version (url|version) till den aktör i en interoperabilitetsspecifikation som API:et på denna nyttolast uppfyller, t.ex. en ActorDefinition eller en CapabilityStatement som beskriver aktören. Kan upprepas om API:et uppfyller flera aktörer. Se REQ-END-11.","","","","","","","","","",,,,,"",,,,"Element.extension",0,*,"","ele-1:All FHIR elements must have a @value or children {hasValue() or (children().count() > id.count())}
 ext-1:Must have either extensions or value[x], not both {extension.exists() != value.exists()}"
 "tk-endpoint","Endpoint.payload.modifierExtension","Endpoint.payload.modifierExtension","","extensions
 user contentmodifiers","",0,*,"","Y","Y","Extension {[]} {[]}

@@ -1,0 +1,49 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor> a fhir:SearchParameter ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "tk-endpoint-actor"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "generated" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: SearchParameter tk-endpoint-actor</b></p><a name=\"tk-endpoint-actor\"> </a><a name=\"hctk-endpoint-actor\"> </a><h2>TKEndpointActor</h2><p>Parameter <code>actor</code>:<code>reference</code></p><div><p>Söker fram de Endpoint-resurser vars nyttolast (Endpoint.payload) uppfyller en angiven aktör i en interoperabilitetsspecifikation, dvs. vars TKEndpointPayloadActor-extension (payload.extension) namnger den angivna kanoniska URL:en (en ActorDefinition eller en CapabilityStatement som beskriver aktören). Värdet anges som kanonisk URL, som matchar alla versioner, eller som <code>url|version</code>, som bara matchar den angivna versionen. Se REQ-SRCH-6 och REQ-SRCH-10.</p>\n</div><table class=\"grid\"><tr><td>Resurs</td><td><a href=\"http://hl7.org/fhir/R5/endpoint.html\">Endpoint</a></td></tr><tr><td>Uttryck</td><td><code>Endpoint.payload.extension('https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor').value</code></td></tr><tr><td>Bearbetningsläge</td><td>Normal</td></tr><tr><td>Målresursers</td><td><a href=\"http://hl7.org/fhir/R5/actordefinition.html\">ActorDefinition</a>, <a href=\"http://hl7.org/fhir/R5/capabilitystatement.html\">CapabilityStatement</a></td></tr><tr><td>Multipler</td><td><ul><li>multipleAnd: Parametern får endast förekomma en gång</li><li>multipleOr: Parametern kan ha flera värden (separerade med kommatecken) där minst ett måste vara sant</li></ul></td></tr></table></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:url [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor"^^xsd:anyURI] ; # 
+  fhir:version [ fhir:v "0.2.0"] ; # 
+  fhir:name [ fhir:v "TKEndpointActor"] ; # 
+  fhir:title [ fhir:v "Endpoint: actor"] ; # 
+  fhir:status [ fhir:v "draft"] ; # 
+  fhir:experimental [ fhir:v true] ; # 
+  fhir:date [ fhir:v "2026-12-09"^^xsd:date] ; # 
+  fhir:publisher [ fhir:v "Inera AB"] ; # 
+  fhir:contact ( [
+     fhir:name [ fhir:v "Inera AB" ] ;
+     fhir:telecom ( [
+       fhir:system [ fhir:v "url" ] ;
+       fhir:value [ fhir:v "https://www.inera.se" ]
+     ] )
+  ] ) ; # 
+  fhir:description [ fhir:v "Söker fram de Endpoint-resurser vars nyttolast (Endpoint.payload) uppfyller en angiven aktör i en interoperabilitetsspecifikation, dvs. vars TKEndpointPayloadActor-extension (payload.extension) namnger den angivna kanoniska URL:en (en ActorDefinition eller en CapabilityStatement som beskriver aktören). Värdet anges som kanonisk URL, som matchar alla versioner, eller som `url|version`, som bara matchar den angivna versionen. Se REQ-SRCH-6 och REQ-SRCH-10."] ; # 
+  fhir:jurisdiction ( [
+     fhir:coding ( [
+       fhir:system [ fhir:v "urn:iso:std:iso:3166"^^xsd:anyURI ] ;
+       fhir:code [ fhir:v "SE" ] ;
+       fhir:display [ fhir:v "Sweden" ]
+     ] )
+  ] ) ; # 
+  fhir:code [ fhir:v "actor"] ; # 
+  fhir:base ( [ fhir:v "Endpoint"] ) ; # 
+  fhir:type [ fhir:v "reference"] ; # 
+  fhir:expression [ fhir:v "Endpoint.payload.extension('https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor').value"] ; # 
+  fhir:processingMode [ fhir:v "normal"] ; # 
+  fhir:target ( [ fhir:v "ActorDefinition"] [ fhir:v "CapabilityStatement"] ) ; # 
+  fhir:multipleOr [ fhir:v true] ; # 
+  fhir:multipleAnd [ fhir:v false] . # 
+
+# -------------------------------------------------------------------------------------
+

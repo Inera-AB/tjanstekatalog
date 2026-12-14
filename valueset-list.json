@@ -16,5 +16,14 @@
     "title" : "Säkerhetsmetoder för tekniska ändpunkter",
     "description" : "Tillåtna värden för Ändpunkt.säkerhetsmetod. Exempelbindning (example) i detta utkast — se REQ-END-6.",
     "systems" : ["https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-endpoint-security-method"]
+  },
+  {
+    "url" : "https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status",
+    "version" : "0.2.0",
+    "status" : "draft",
+    "name" : "TKVerificationStatusVS",
+    "title" : "Verifieringsstatus (värdemängd)",
+    "description" : "Värden för verifieringsstatus. Extensible-bindning: använd en kod härifrån när någon passar.",
+    "systems" : ["https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"]
   }]
 }

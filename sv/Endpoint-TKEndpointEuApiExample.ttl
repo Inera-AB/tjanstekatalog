@@ -1,0 +1,98 @@
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# - resource -------------------------------------------------------------------
+
+<https://fhir.inera.se/ig/tjanstekatalog/Endpoint/TKEndpointEuApiExample> a fhir:Endpoint ;
+  fhir:nodeRole fhir:treeRoot ;
+  fhir:id [ fhir:v "TKEndpointEuApiExample"] ; # 
+  fhir:meta [
+     fhir:profile ( [
+       fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint"^^xsd:anyURI ;
+       fhir:link <https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint>
+     ] )
+  ] ; # 
+  fhir:language [ fhir:v "sv"] ; # 
+  fhir:text [
+     fhir:status [ fhir:v "generated" ] ;
+     fhir:div [ fhir:v "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: Endpoint TKEndpointEuApiExample</b></p><a name=\"TKEndpointEuApiExample\"> </a><a name=\"hcTKEndpointEuApiExample\"> </a><div style=\"display: inline-block; background-color: #fbffeb; padding: 6px; margin: 4px; border: 1px solid #8da1b4; border-radius: 5px; line-height: 60%\"><p style=\"margin-bottom: 0px\"/><p style=\"margin-bottom: 0px\">Profil: <a href=\"StructureDefinition-tk-endpoint.html\">Tjänstekatalogen Endpoint</a></p></div><p style=\"border: 1px #661aff solid; background-color: #e6e6ff; padding: 10px;\">Exempelregionens patientinformation enligt EU Health Data API (HL7 FHIR): https://api.exempelregionen.se/eu-health-data/fhir</p><hr/><table class=\"grid\"><tr><td style=\"background-color: #f3f5da\" title=\"The status of the endpoint\">Status:</td><td>Active</td><td style=\"background-color: #f3f5da\" title=\"The interval during which the endpoint is expected to be operational\">Giltig period:</td><td>2026-12-01 --&gt; (pågående)</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"The technical base address for connecting to this endpoint\">Address:</td><td colspan=\"3\"><a href=\"https://api.exempelregionen.se/eu-health-data/fhir\">https://api.exempelregionen.se/eu-health-data/fhir</a></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"The protocol, profile or standard used to connect to the endpoint\">Connection Type:</td><td colspan=\"3\"><span title=\"Koder:{http://terminology.hl7.org/CodeSystem/endpoint-connection-type hl7-fhir-rest}\">HL7 FHIR</span></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"The set of payloads that are provided/available at this endpoint\">Payload:</td><td colspan=\"3\"><ul><li>Payload Type: <span title=\"Koder:{http://terminology.hl7.org/CodeSystem/endpoint-payload-type any}\">Any</span></li></ul></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"The organization that manages this endpoint\">Managed By:</td><td colspan=\"3\"><a href=\"Organization-TKOrganizationExample.html\">Exempelregionen (urn:oid:1.2.752.29.4.19#HSA-id#SE2321000016-1003)</a></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Anger om uppgifterna om ändpunkten är verifierade. Motsvarar NDH:s extension base-ext-verification-status och använder samma koder. Se REQ-END-10.\"><a href=\"StructureDefinition-tk-endpoint-verification-status.html\">Verifieringsstatus för ändpunkt</a></td><td colspan=\"3\"><span title=\"Koder:{https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status incomplete}\">Inte verifierad</span></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Anger vilken säkerhetsmetod som skyddar åtkomst till ändpunkten (Ändpunkt.säkerhetsmetod i informationsunderlaget). Basresursen Endpoint saknar ett eget element för detta i R5.\"><a href=\"StructureDefinition-tk-endpoint-security-method.html\">Säkerhetsmetod</a></td><td colspan=\"3\"><span title=\"Koder:{https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-endpoint-security-method oauth2-client-credentials}\">OAuth 2.0 client credentials</span></td></tr><tr><td style=\"background-color: #f3f5da\" title=\"Inbördes ordning mellan ändpunkter som kan användas för samma sak, t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två anslutningsvägar till samma system. 1 är den mest föredragna. Ordningen gäller bland de ändpunkter som en organisation listar (Organization.endpoint). Motsvarar NDH:s extension base-ext-endpoint-rank. Se REQ-END-9.\"><a href=\"StructureDefinition-tk-endpoint-rank.html\">Rangordning</a></td><td colspan=\"3\">2</td></tr><tr><td style=\"background-color: #f3f5da\" title=\"URL till den auktorisationsserver (t.ex. OAuth 2.0-token-endpoint) som klienter ska använda för att erhålla åtkomst till ändpunkten (Ändpunkt.urlTillAuktorisationsserver i informationsunderlaget). Relevant framför allt när Ändpunkt.säkerhetsmetod anger en OAuth 2.0-baserad metod.\"><a href=\"StructureDefinition-tk-endpoint-authorization-server-url.html\">URL till auktorisationsserver</a></td><td colspan=\"3\"><a href=\"https://auth.exempelregionen.se/oauth2/token\">https://auth.exempelregionen.se/oauth2/token</a></td></tr></table></div>"^^rdf:XMLLiteral ]
+  ] ; # 
+  fhir:extension ( [
+     fhir:url [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method"^^xsd:anyURI ] ;
+     fhir:value [
+       a fhir:CodeableConcept ;
+       fhir:coding ( [
+         fhir:system [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-endpoint-security-method"^^xsd:anyURI ] ;
+         fhir:code [ fhir:v "oauth2-client-credentials" ]
+       ] )
+     ]
+  ] [
+     fhir:url [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-authorization-server-url"^^xsd:anyURI ] ;
+     fhir:value [
+       a fhir:url ;
+       fhir:v "https://auth.exempelregionen.se/oauth2/token"^^xsd:anyURI
+     ]
+  ] [
+     fhir:url [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank"^^xsd:anyURI ] ;
+     fhir:value [
+       a fhir:positiveInt ;
+       fhir:v "2"^^xsd:positiveInteger
+     ]
+  ] [
+     fhir:url [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status"^^xsd:anyURI ] ;
+     fhir:value [
+       a fhir:CodeableConcept ;
+       fhir:coding ( [
+         fhir:system [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"^^xsd:anyURI ] ;
+         fhir:code [ fhir:v "incomplete" ] ;
+         fhir:display [ fhir:v "Inte verifierad" ]
+       ] )
+     ]
+  ] ) ; # 
+  fhir:status [ fhir:v "active"] ; # 
+  fhir:connectionType ( [
+     fhir:coding ( [
+       fhir:system [ fhir:v "http://terminology.hl7.org/CodeSystem/endpoint-connection-type"^^xsd:anyURI ] ;
+       fhir:code [ fhir:v "hl7-fhir-rest" ] ;
+       fhir:display [ fhir:v "HL7 FHIR" ]
+     ] )
+  ] ) ; # 
+  fhir:name [ fhir:v "Exempelregionens patientinformation enligt EU Health Data API"] ; # 
+  fhir:managingOrganization [
+     fhir:link <https://fhir.inera.se/ig/tjanstekatalog/Organization/TKOrganizationExample> ;
+     fhir:reference [ fhir:v "Organization/TKOrganizationExample" ]
+  ] ; # 
+  fhir:period [
+     fhir:start [ fhir:v "2026-12-01"^^xsd:date ]
+  ] ; # 
+  fhir:payload ( [
+     fhir:extension ( [
+       fhir:url [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile"^^xsd:anyURI ] ;
+       fhir:value [
+         a fhir:canonical ;
+         fhir:v "http://hl7.eu/fhir/health-data-api/ImplementationGuide/hl7.fhir.eu.health-data-api|1.0.0-ballot"^^xsd:anyURI ;
+         fhir:link <http://hl7.eu/fhir/health-data-api/ImplementationGuide/hl7.fhir.eu.health-data-api|1.0.0-ballot>
+       ]
+     ] [
+       fhir:url [ fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor"^^xsd:anyURI ] ;
+       fhir:value [
+         a fhir:canonical ;
+         fhir:v "http://hl7.eu/fhir/health-data-api/CapabilityStatement/resource-access-provider-eu-api|1.0.0-ballot"^^xsd:anyURI ;
+         fhir:link <http://hl7.eu/fhir/health-data-api/CapabilityStatement/resource-access-provider-eu-api|1.0.0-ballot>
+       ]
+     ] ) ;
+     fhir:type ( [
+       fhir:coding ( [
+         fhir:system [ fhir:v "http://terminology.hl7.org/CodeSystem/endpoint-payload-type"^^xsd:anyURI ] ;
+         fhir:code [ fhir:v "any" ] ;
+         fhir:display [ fhir:v "Any" ]
+       ] )
+     ] )
+  ] ) ; # 
+  fhir:address [ fhir:v "https://api.exempelregionen.se/eu-health-data/fhir"^^xsd:anyURI] . # 
+
+# -------------------------------------------------------------------------------------
+

@@ -132,6 +132,12 @@
         "documentation" : "Sök ändpunkter efter stödd interoperabilitetsspecifikation, som kanonisk URL (alla versioner) eller `url|version` (endast den versionen). Se SearchParameter-tk-endpoint-implements.html och REQ-SRCH-6."
       },
       {
+        "name" : "actor",
+        "definition" : "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor",
+        "type" : "reference",
+        "documentation" : "Sök ändpunkter efter aktör i en interoperabilitetsspecifikation (ActorDefinition eller CapabilityStatement), som kanonisk URL (alla versioner) eller `url|version` (endast den versionen). Se SearchParameter-tk-endpoint-actor.html, REQ-SRCH-6 och REQ-SRCH-10."
+      },
+      {
         "name" : "_id",
         "definition" : "http://hl7.org/fhir/SearchParameter/Resource-id",
         "type" : "token",

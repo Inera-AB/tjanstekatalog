@@ -47,6 +47,13 @@
   "name" : "TKEndpointSecurityMethodCS"
 },
 {
+  "id" : "tk-verification-status",
+  "type" : "CodeSystem",
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status",
+  "version" : "0.2.0",
+  "name" : "TKVerificationStatusCS"
+},
+{
   "id" : "inera.infra.tjanstekatalog",
   "type" : "ImplementationGuide",
   "url" : "https://fhir.inera.se/ig/tjanstekatalog/ImplementationGuide/inera.infra.tjanstekatalog",
@@ -87,6 +94,13 @@
   "url" : "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-capabilitystatement-kind",
   "version" : "0.2.0",
   "name" : "TKCapabilityStatementKind"
+},
+{
+  "id" : "tk-endpoint-actor",
+  "type" : "SearchParameter",
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor",
+  "version" : "0.2.0",
+  "name" : "TKEndpointActor"
 },
 {
   "id" : "tk-endpoint-implements",
@@ -166,6 +180,13 @@
   "name" : "TKEndpointAuthorizationServerUrl"
 },
 {
+  "id" : "tk-endpoint-payload-actor",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor",
+  "version" : "0.2.0",
+  "name" : "TKEndpointPayloadActor"
+},
+{
   "id" : "tk-endpoint-payload-profile",
   "type" : "StructureDefinition",
   "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile",
@@ -173,11 +194,25 @@
   "name" : "TKEndpointPayloadProfile"
 },
 {
+  "id" : "tk-endpoint-rank",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank",
+  "version" : "0.2.0",
+  "name" : "TKEndpointRank"
+},
+{
   "id" : "tk-endpoint-security-method",
   "type" : "StructureDefinition",
   "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method",
   "version" : "0.2.0",
   "name" : "TKEndpointSecurityMethod"
+},
+{
+  "id" : "tk-endpoint-verification-status",
+  "type" : "StructureDefinition",
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status",
+  "version" : "0.2.0",
+  "name" : "TKEndpointVerificationStatus"
 },
 {
   "id" : "tk-operation-outcome",
@@ -220,4 +255,11 @@
   "url" : "https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-endpoint-security-method",
   "version" : "0.2.0",
   "name" : "TKEndpointSecurityMethodVS"
+},
+{
+  "id" : "tk-verification-status",
+  "type" : "ValueSet",
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status",
+  "version" : "0.2.0",
+  "name" : "TKVerificationStatusVS"
 }]

@@ -26,11 +26,11 @@
     "sources" : ["2.16.840.1.113883.4.642.3.21"],
     "uses" : {
     },
-    "StructureDefinition-tk-provenance.html" : "Tjänstekatalogen Provenance",
     "StructureDefinition-tk-api-instance.html" : "Tjänstekatalogen API-instans",
-    "StructureDefinition-tk-endpoint.html" : "Tjänstekatalogen Endpoint",
-    "StructureDefinition-tk-operation-outcome.html" : "Tjänstekatalogen OperationOutcome",
     "StructureDefinition-tk-api-specification-capability.html" : "Tjänstekatalogen API-specifikation",
+    "StructureDefinition-tk-operation-outcome.html" : "Tjänstekatalogen OperationOutcome",
+    "StructureDefinition-tk-provenance.html" : "Tjänstekatalogen Provenance",
+    "StructureDefinition-tk-endpoint.html" : "Tjänstekatalogen Endpoint",
     "StructureDefinition-tk-organization.html" : "Tjänstekatalogen Organization"
   },
   {
@@ -298,11 +298,11 @@
     "2.16.840.1.113883.4.642.3.20"],
     "uses" : {
     },
-    "StructureDefinition-tk-provenance.html" : "Tjänstekatalogen Provenance",
     "StructureDefinition-tk-api-instance.html" : "Tjänstekatalogen API-instans",
-    "StructureDefinition-tk-endpoint.html" : "Tjänstekatalogen Endpoint",
-    "StructureDefinition-tk-operation-outcome.html" : "Tjänstekatalogen OperationOutcome",
     "StructureDefinition-tk-api-specification-capability.html" : "Tjänstekatalogen API-specifikation",
+    "StructureDefinition-tk-operation-outcome.html" : "Tjänstekatalogen OperationOutcome",
+    "StructureDefinition-tk-provenance.html" : "Tjänstekatalogen Provenance",
+    "StructureDefinition-tk-endpoint.html" : "Tjänstekatalogen Endpoint",
     "StructureDefinition-tk-organization.html" : "Tjänstekatalogen Organization"
   },
   {
@@ -337,8 +337,8 @@
     "uses" : {
     },
     "StructureDefinition-tk-api-instance.html" : "Tjänstekatalogen API-instans",
-    "StructureDefinition-tk-endpoint.html" : "Tjänstekatalogen Endpoint",
-    "StructureDefinition-tk-api-specification-capability.html" : "Tjänstekatalogen API-specifikation"
+    "StructureDefinition-tk-api-specification-capability.html" : "Tjänstekatalogen API-specifikation",
+    "StructureDefinition-tk-endpoint.html" : "Tjänstekatalogen Endpoint"
   },
   {
     "url" : "http://hl7.org/fhir/ValueSet/operation-outcome",
@@ -643,5 +643,17 @@
     "uses" : {
     },
     "StructureDefinition-tk-endpoint-security-method.html" : "Säkerhetsmetod"
+  },
+  {
+    "url" : "https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status",
+    "version" : "0.2.0",
+    "status" : "draft",
+    "name" : "TKVerificationStatusVS",
+    "title" : "Verifieringsstatus (värdemängd)",
+    "description" : "Värden för verifieringsstatus. Extensible-bindning: använd en kod härifrån när någon passar.",
+    "systems" : ["https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"],
+    "uses" : {
+    },
+    "StructureDefinition-tk-endpoint-verification-status.html" : "Verifieringsstatus för ändpunkt"
   }]
 }

@@ -49,7 +49,7 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"[&quot;7&quot;]"}
+    <style type="text/css">h2{--heading-prefix:"7"}
     h3,h4,h5,h6{--heading-prefix:"7"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
@@ -294,6 +294,36 @@ Kodverket för säkerhetsmetod (<a href="ValueSet-tk-endpoint-security-method.ht
 är vårt eget preliminära förslag (example-bindning) — informationsunderlaget
 definierar ingen kontrollerad vokabulär för attributet. Se REQ-END-6,
 REQ-END-7.</p>
+  </li>
+  <li><strong>Rang, verifieringsstatus och aktör är utökningar.</strong> Informationsunderlaget
+har inga motsvarande attribut. Rang och verifieringsstatus är lånade från
+<a href="https://hl7.org/fhir/us/ndh/StructureDefinition-ndh-ndapi-Endpoint.html">HL7 US National Directory (NDH)</a>,
+med samma struktur och, för verifieringsstatus, samma koder. NDH är en
+R4-IG för USA och är inte ett beroende till denna IG, så extensionerna
+definieras här:
+    <ul>
+      <li><a href="StructureDefinition-tk-endpoint-rank.html"><code class="language-plaintext highlighter-rouge">TKEndpointRank</code></a> motsvarar
+<code class="language-plaintext highlighter-rouge">base-ext-endpoint-rank</code>. NDH anger inte vilket håll ordningen går; här
+är 1 den mest föredragna. Rangen sitter på ändpunkten, som i NDH, och
+gäller därför i varje organisation som listar den. Behöver två
+organisationer olika ordning för samma ändpunkt räcker det inte, och då
+får rangen flyttas till referensen i <code class="language-plaintext highlighter-rouge">Organization.endpoint</code>.</li>
+      <li><a href="StructureDefinition-tk-endpoint-verification-status.html"><code class="language-plaintext highlighter-rouge">TKEndpointVerificationStatus</code></a>
+motsvarar <code class="language-plaintext highlighter-rouge">base-ext-verification-status</code>, med koderna i
+<a href="ValueSet-tk-verification-status.html">TKVerificationStatusVS</a>. NDH kräver
+den (1..1); här är den frivillig tills det är bestämt vad en verifiering
+omfattar och vem som gör den.</li>
+      <li><a href="StructureDefinition-tk-endpoint-payload-actor.html"><code class="language-plaintext highlighter-rouge">TKEndpointPayloadActor</code></a>
+pekar ut aktören i en interoperabilitetsspecifikation, på samma sätt som
+NDH:s <code class="language-plaintext highlighter-rouge">base-ext-endpoint-ihe-specific-connection-type</code> preciserar
+<code class="language-plaintext highlighter-rouge">connectionType</code>. Den sitter på <code class="language-plaintext highlighter-rouge">Endpoint.payload</code>, bredvid
+<code class="language-plaintext highlighter-rouge">TKEndpointPayloadProfile</code>, eftersom samma ändpunkt kan tillgängliggöra
+flera API:er med olika aktörer. Värdet är en <code class="language-plaintext highlighter-rouge">canonical</code> till en
+<code class="language-plaintext highlighter-rouge">ActorDefinition</code> eller, i IG:er som beskriver aktörer så (de flesta
+R4-IG:er), en <code class="language-plaintext highlighter-rouge">CapabilityStatement</code>, t.ex.
+<code class="language-plaintext highlighter-rouge">http://hl7.eu/fhir/health-data-api/CapabilityStatement/resource-access-provider-eu-api|1.0.0</code>.
+Den anges med version, som övriga kanoniska referenser (REQ-MDL-9).</li>
+    </ul>
   </li>
   <li>
     <p><strong>Organisationsnummer-systemets URI är valt för att matcha EHM.</strong>
@@ -609,6 +639,24 @@ maskinläsbara motsvarigheten (<code class="language-plaintext highlighter-rouge
       <td>0..*</td>
       <td><a href="StructureDefinition-tk-endpoint.html">TKEndpoint.payload</a> + <a href="StructureDefinition-tk-endpoint-payload-profile.html">TKEndpointPayloadProfile</a></td>
       <td>Se avsteg ovan. REQ-MDL-3, REQ-SRCH-3</td>
+    </tr>
+    <tr>
+      <td><em>(aktör)</em></td>
+      <td>0..*</td>
+      <td><a href="StructureDefinition-tk-endpoint.html">TKEndpoint.payload</a> + <a href="StructureDefinition-tk-endpoint-payload-actor.html">TKEndpointPayloadActor</a> (extension)</td>
+      <td>Utökning: aktören i specifikationen som API:et uppfyller. REQ-END-11, REQ-SRCH-10</td>
+    </tr>
+    <tr>
+      <td><em>(rang)</em></td>
+      <td>0..1</td>
+      <td><a href="StructureDefinition-tk-endpoint-rank.html">TKEndpointRank</a> (extension)</td>
+      <td>Utökning, lånad från NDH. REQ-END-9</td>
+    </tr>
+    <tr>
+      <td><em>(verifieringsstatus)</em></td>
+      <td>0..1</td>
+      <td><a href="StructureDefinition-tk-endpoint-verification-status.html">TKEndpointVerificationStatus</a> (extension)</td>
+      <td>Utökning, lånad från NDH. REQ-END-10</td>
     </tr>
   </tbody>
 </table>
@@ -1306,8 +1354,8 @@ att profilerna utvecklas. Mappningar kan också uttryckas med FHIR
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.infra.tjanstekatalog#0.2.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-20 14:04:00 +0000">
-    2026-11-20
+  <span title="2026-12-14 08:45:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

@@ -9,7 +9,7 @@
 **Användningar:**
 
 * Använd denna Extension: [Tjänstekatalogen Endpoint](StructureDefinition-tk-endpoint.md)
-* Exempel för denna Extension: [Exempelregionens patientinformations-API](Endpoint-TKEndpointExample.md)
+* Exempel för denna Extension: [Exempelregionens patientinformation enligt EU Health Data API](Endpoint-TKEndpointEuApiExample.md) and [Exempelregionens patientinformations-API](Endpoint-TKEndpointExample.md)
 * Sökparametrar som använder denna Extension: [Endpoint: implements](SearchParameter-tk-endpoint-implements.md)
 
 Du kan också kontrollera [användningar i FHIR IG-statistiken](https://packages2.fhir.org/xig/resource/inera.infra.tjanstekatalog|current/StructureDefinition/StructureDefinition-tk-endpoint-payload-profile.json)
@@ -64,7 +64,7 @@ Andra representationer av profilen: [CSV](../StructureDefinition-tk-endpoint-pay
   "name" : "TKEndpointPayloadProfile",
   "title" : "Stödd specifikation (payload profile)",
   "status" : "draft",
-  "date" : "2026-11-20T14:04:39+00:00",
+  "date" : "2026-12-14T08:45:35+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",
@@ -124,7 +124,7 @@ Andra representationer av profilen: [CSV](../StructureDefinition-tk-endpoint-pay
       "constraint" : [{
         "key" : "tk-canonical-versioned",
         "severity" : "error",
-        "human" : "Referensen till API-specifikationen anger version: url|version, t.ex. https://example.org/spec|1.0.0.",
+        "human" : "Den kanoniska referensen anger version: url|version, t.ex. https://example.org/spec|1.0.0.",
         "expression" : "matches('^[^|]+[|][^|]+$')",
         "source" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile"
       }]

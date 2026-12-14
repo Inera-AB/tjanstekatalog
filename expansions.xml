@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <Bundle xmlns="http://hl7.org/fhir">
-  <id value="45eff5ea-31d3-4df1-a305-85bf749fd832"/>
+  <id value="5e6c29f8-cff1-45b8-95dd-f5893a72278a"/>
   <meta>
-    <lastUpdated value="2026-11-20T14:04:39.078+00:00"/>
+    <lastUpdated value="2026-12-14T08:45:35.826+00:00"/>
   </meta>
   <type value="collection"/>
   <entry>
@@ -114,7 +114,7 @@
         <title value="Kategorier för API-specifikationer"/>
         <status value="draft"/>
         <experimental value="true"/>
-        <date value="2026-11-20T14:04:39+00:00"/>
+        <date value="2026-12-14T08:45:35+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -123,8 +123,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:7d821e6e-6cfc-43e6-a10a-66b73655fac4"/>
-          <timestamp value="2026-11-20T14:05:27+00:00"/>
+          <identifier value="urn:uuid:4335de9d-f892-4f1b-891e-61ac7c39f431"/>
+          <timestamp value="2026-12-14T08:46:20+00:00"/>
           <total value="3"/>
           <offset value="0"/>
           <parameter>
@@ -271,7 +271,7 @@
         <title value="Kategorier för API-specifikationer"/>
         <status value="draft"/>
         <experimental value="true"/>
-        <date value="2026-11-20T14:04:39+00:00"/>
+        <date value="2026-12-14T08:45:35+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -280,8 +280,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:7d821e6e-6cfc-43e6-a10a-66b73655fac4"/>
-          <timestamp value="2026-11-20T14:05:27+00:00"/>
+          <identifier value="urn:uuid:4335de9d-f892-4f1b-891e-61ac7c39f431"/>
+          <timestamp value="2026-12-14T08:46:20+00:00"/>
           <total value="3"/>
           <offset value="0"/>
           <parameter>
@@ -470,7 +470,7 @@
         <title value="Säkerhetsmetoder för tekniska ändpunkter"/>
         <status value="draft"/>
         <experimental value="true"/>
-        <date value="2026-11-20T14:04:39+00:00"/>
+        <date value="2026-12-14T08:45:35+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -479,8 +479,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:e55d5bd4-4bb3-4c8b-b4a3-dc8a9651876e"/>
-          <timestamp value="2026-11-20T14:05:27+00:00"/>
+          <identifier value="urn:uuid:c5f58ac9-0f87-448e-b518-421137f7f9b1"/>
+          <timestamp value="2026-12-14T08:46:20+00:00"/>
           <total value="5"/>
           <offset value="0"/>
           <parameter>
@@ -677,7 +677,7 @@
         <title value="Säkerhetsmetoder för tekniska ändpunkter"/>
         <status value="draft"/>
         <experimental value="true"/>
-        <date value="2026-11-20T14:04:39+00:00"/>
+        <date value="2026-12-14T08:45:35+00:00"/>
         <jurisdiction>
           <coding>
             <system value="urn:iso:std:iso:3166"/>
@@ -686,8 +686,8 @@
           </coding>
         </jurisdiction>
         <expansion>
-          <identifier value="urn:uuid:e55d5bd4-4bb3-4c8b-b4a3-dc8a9651876e"/>
-          <timestamp value="2026-11-20T14:05:27+00:00"/>
+          <identifier value="urn:uuid:c5f58ac9-0f87-448e-b518-421137f7f9b1"/>
+          <timestamp value="2026-12-14T08:46:20+00:00"/>
           <total value="5"/>
           <offset value="0"/>
           <parameter>
@@ -729,6 +729,320 @@
           <contains>
             <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-endpoint-security-method"/>
             <code value="none"/>
+          </contains>
+        </expansion>
+      </ValueSet>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status"/>
+    <resource>
+      <ValueSet>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
+            <p class="res-header-id"/>
+            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
+              <a href="CodeSystem-tk-verification-status.html">codesystem Verifieringsstatus (kodsystem) v0.2.0 (CodeSystem)</a>
+              <span class="copy-text-inline">
+                <button data-clipboard-text="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status|0.2.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
+              </span>
+            </p>
+            <p>Denna värdemängd innehåller 3 begrepp</p>
+            <table class="codes" data-fhir="generated">
+              <tr>
+                <td>
+                  <b>System</b>
+                </td>
+                <td style="white-space:nowrap">
+                  <b>Kod</b>
+                </td>
+                <td>
+                  <b>Visning (sv)</b>
+                </td>
+                <td>
+                  <b>Definition</b>
+                </td>
+                <td>
+                  <b>JSON</b>
+                </td>
+                <td>
+                  <b>XML</b>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status-complete"> </a>
+                  <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-tk-verification-status.html#tk-verification-status-complete">complete</a>
+                </td>
+                <td/>
+                <td>Uppgifterna är verifierade.</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;, &quot;version&quot;: &quot;0.2.0&quot;, &quot;code&quot;: &quot;complete&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;/&gt;&lt;version value=&quot;0.2.0&quot;/&gt;&lt;code value=&quot;complete&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status-incomplete"> </a>
+                  <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-tk-verification-status.html#tk-verification-status-incomplete">incomplete</a>
+                </td>
+                <td/>
+                <td>Uppgifterna är inte verifierade, eller verifieringen är inte klar.</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;, &quot;version&quot;: &quot;0.2.0&quot;, &quot;code&quot;: &quot;incomplete&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;/&gt;&lt;version value=&quot;0.2.0&quot;/&gt;&lt;code value=&quot;incomplete&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status-not-required"> </a>
+                  <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-tk-verification-status.html#tk-verification-status-not-required">not-required</a>
+                </td>
+                <td/>
+                <td>Uppgifterna behöver inte verifieras.</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;, &quot;version&quot;: &quot;0.2.0&quot;, &quot;code&quot;: &quot;not-required&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;/&gt;&lt;version value=&quot;0.2.0&quot;/&gt;&lt;code value=&quot;not-required&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </text>
+        <url value="https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status"/>
+        <version value="0.2.0"/>
+        <name value="TKVerificationStatusVS"/>
+        <title value="Verifieringsstatus (värdemängd)"/>
+        <status value="draft"/>
+        <experimental value="false"/>
+        <date value="2026-12-14T08:45:35+00:00"/>
+        <jurisdiction>
+          <coding>
+            <system value="urn:iso:std:iso:3166"/>
+            <code value="SE"/>
+            <display value="Sweden"/>
+          </coding>
+        </jurisdiction>
+        <expansion>
+          <identifier value="urn:uuid:628c661e-342d-42a2-9a2b-0177e59a8950"/>
+          <timestamp value="2026-12-14T08:46:20+00:00"/>
+          <total value="3"/>
+          <offset value="0"/>
+          <parameter>
+            <name value="displayLanguage"/>
+            <valueCode value="sv"/>
+          </parameter>
+          <parameter>
+            <name value="count"/>
+            <valueInteger value="1000"/>
+          </parameter>
+          <parameter>
+            <name value="offset"/>
+            <valueInteger value="0"/>
+          </parameter>
+          <parameter>
+            <name value="excludeNested"/>
+            <valueBoolean value="false"/>
+          </parameter>
+          <parameter>
+            <name value="used-codesystem"/>
+            <valueUri value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status|0.2.0"/>
+          </parameter>
+          <contains>
+            <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+            <code value="complete"/>
+          </contains>
+          <contains>
+            <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+            <code value="incomplete"/>
+          </contains>
+          <contains>
+            <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+            <code value="not-required"/>
+          </contains>
+        </expansion>
+      </ValueSet>
+    </resource>
+  </entry>
+  <entry>
+    <fullUrl value="https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status"/>
+    <resource>
+      <ValueSet>
+        <text>
+          <status value="generated"/>
+          <div xmlns="http://www.w3.org/1999/xhtml" data-fhir="generated">
+            <p class="res-header-id"/>
+            <p style="border: black 1px dotted; background-color: #EEEEEE; padding: 8px; margin-bottom: 8px">Expansion utförd internt baserad på 
+              <a href="CodeSystem-tk-verification-status.html">codesystem Verifieringsstatus (kodsystem) v0.2.0 (CodeSystem)</a>
+              <span class="copy-text-inline">
+                <button data-clipboard-text="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status|0.2.0" title="Klicka för att kopiera URL" class="btn-copy" aria-label="copy"> </button>
+              </span>
+            </p>
+            <p>Denna värdemängd innehåller 3 begrepp</p>
+            <table class="codes" data-fhir="generated">
+              <tr>
+                <td>
+                  <b>System</b>
+                </td>
+                <td style="white-space:nowrap">
+                  <b>Kod</b>
+                </td>
+                <td>
+                  <b>Visning (sv)</b>
+                </td>
+                <td>
+                  <b>Definition</b>
+                </td>
+                <td>
+                  <b>JSON</b>
+                </td>
+                <td>
+                  <b>XML</b>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status-complete"> </a>
+                  <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-tk-verification-status.html#tk-verification-status-complete">complete</a>
+                </td>
+                <td/>
+                <td>Uppgifterna är verifierade.</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;, &quot;version&quot;: &quot;0.2.0&quot;, &quot;code&quot;: &quot;complete&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;/&gt;&lt;version value=&quot;0.2.0&quot;/&gt;&lt;code value=&quot;complete&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status-incomplete"> </a>
+                  <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-tk-verification-status.html#tk-verification-status-incomplete">incomplete</a>
+                </td>
+                <td/>
+                <td>Uppgifterna är inte verifierade, eller verifieringen är inte klar.</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;, &quot;version&quot;: &quot;0.2.0&quot;, &quot;code&quot;: &quot;incomplete&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;/&gt;&lt;version value=&quot;0.2.0&quot;/&gt;&lt;code value=&quot;incomplete&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <a name="x-https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status-not-required"> </a>
+                  <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code>
+                </td>
+                <td style="white-space:nowrap">  
+                  <a href="CodeSystem-tk-verification-status.html#tk-verification-status-not-required">not-required</a>
+                </td>
+                <td/>
+                <td>Uppgifterna behöver inte verifieras.</td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="{&quot;system&quot;: &quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;, &quot;version&quot;: &quot;0.2.0&quot;, &quot;code&quot;: &quot;not-required&quot;}" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+                <td>
+                  <span class="copy-text-inline">
+                    <button data-clipboard-text="&lt;coding&gt;&lt;system value=&quot;https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status&quot;/&gt;&lt;version value=&quot;0.2.0&quot;/&gt;&lt;code value=&quot;not-required&quot;/&gt;&lt;/coding&gt;" title="Klicka för att kopiera som Coding" class="btn-copy" aria-label="copy"> </button>
+                  </span>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </text>
+        <url value="https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status"/>
+        <version value="0.2.0"/>
+        <name value="TKVerificationStatusVS"/>
+        <title value="Verifieringsstatus (värdemängd)"/>
+        <status value="draft"/>
+        <experimental value="false"/>
+        <date value="2026-12-14T08:45:35+00:00"/>
+        <jurisdiction>
+          <coding>
+            <system value="urn:iso:std:iso:3166"/>
+            <code value="SE"/>
+            <display value="Sweden"/>
+          </coding>
+        </jurisdiction>
+        <expansion>
+          <identifier value="urn:uuid:628c661e-342d-42a2-9a2b-0177e59a8950"/>
+          <timestamp value="2026-12-14T08:46:20+00:00"/>
+          <total value="3"/>
+          <offset value="0"/>
+          <parameter>
+            <name value="displayLanguage"/>
+            <valueCode value="sv"/>
+          </parameter>
+          <parameter>
+            <name value="count"/>
+            <valueInteger value="1000"/>
+          </parameter>
+          <parameter>
+            <name value="offset"/>
+            <valueInteger value="0"/>
+          </parameter>
+          <parameter>
+            <name value="excludeNested"/>
+            <valueBoolean value="false"/>
+          </parameter>
+          <parameter>
+            <name value="used-codesystem"/>
+            <valueUri value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status|0.2.0"/>
+          </parameter>
+          <contains>
+            <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+            <code value="complete"/>
+          </contains>
+          <contains>
+            <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+            <code value="incomplete"/>
+          </contains>
+          <contains>
+            <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+            <code value="not-required"/>
           </contains>
         </expansion>
       </ValueSet>

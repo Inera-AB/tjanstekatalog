@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<SearchParameter xmlns="http://hl7.org/fhir">
+  <id value="tk-endpoint-actor"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Genererad berättande text: SearchParameter tk-endpoint-actor</b></p><a name="tk-endpoint-actor"> </a><a name="hctk-endpoint-actor"> </a><h2>TKEndpointActor</h2><p>Parameter <code>actor</code>:<code>reference</code></p><div><p>Söker fram de Endpoint-resurser vars nyttolast (Endpoint.payload) uppfyller en angiven aktör i en interoperabilitetsspecifikation, dvs. vars TKEndpointPayloadActor-extension (payload.extension) namnger den angivna kanoniska URL:en (en ActorDefinition eller en CapabilityStatement som beskriver aktören). Värdet anges som kanonisk URL, som matchar alla versioner, eller som <code>url|version</code>, som bara matchar den angivna versionen. Se REQ-SRCH-6 och REQ-SRCH-10.</p>
+</div><table class="grid"><tr><td>Resurs</td><td><a href="http://hl7.org/fhir/R5/endpoint.html">Endpoint</a></td></tr><tr><td>Uttryck</td><td><code>Endpoint.payload.extension('https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor').value</code></td></tr><tr><td>Bearbetningsläge</td><td>Normal</td></tr><tr><td>Målresursers</td><td><a href="http://hl7.org/fhir/R5/actordefinition.html">ActorDefinition</a>, <a href="http://hl7.org/fhir/R5/capabilitystatement.html">CapabilityStatement</a></td></tr><tr><td>Multipler</td><td><ul><li>multipleAnd: Parametern får endast förekomma en gång</li><li>multipleOr: Parametern kan ha flera värden (separerade med kommatecken) där minst ett måste vara sant</li></ul></td></tr></table></div>
+  </text>
+  <url value="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor"/>
+  <version value="0.2.0"/>
+  <name value="TKEndpointActor"/>
+  <title value="Endpoint: actor"/>
+  <status value="draft"/>
+  <experimental value="true"/>
+  <date value="2026-12-09"/>
+  <publisher value="Inera AB"/>
+  <contact>
+    <name value="Inera AB"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.inera.se"/>
+    </telecom>
+  </contact>
+  <description value="Söker fram de Endpoint-resurser vars nyttolast (Endpoint.payload) uppfyller en angiven aktör i en interoperabilitetsspecifikation, dvs. vars TKEndpointPayloadActor-extension (payload.extension) namnger den angivna kanoniska URL:en (en ActorDefinition eller en CapabilityStatement som beskriver aktören). Värdet anges som kanonisk URL, som matchar alla versioner, eller som `url|version`, som bara matchar den angivna versionen. Se REQ-SRCH-6 och REQ-SRCH-10."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="SE"/>
+      <display value="Sweden"/>
+    </coding>
+  </jurisdiction>
+  <code value="actor"/>
+  <base value="Endpoint"/>
+  <type value="reference"/>
+  <expression value="Endpoint.payload.extension('https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor').value"/>
+  <processingMode value="normal"/>
+  <target value="ActorDefinition"/>
+  <target value="CapabilityStatement"/>
+  <multipleOr value="true"/>
+  <multipleAnd value="false"/>
+</SearchParameter>

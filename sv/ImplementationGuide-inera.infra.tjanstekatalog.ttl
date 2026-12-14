@@ -19,7 +19,7 @@
   fhir:name [ fhir:v "IneraTjanstekatalog"] ; # 
   fhir:title [ fhir:v "Tjänstekatalogen"] ; # 
   fhir:status [ fhir:v "draft"] ; # 
-  fhir:date [ fhir:v "2026-11-20T14:04:39+00:00"^^xsd:dateTime] ; # 
+  fhir:date [ fhir:v "2026-12-14T08:45:35+00:00"^^xsd:dateTime] ; # 
   fhir:publisher [ fhir:v "Inera AB"] ; # 
   fhir:contact ( [
      fhir:name [ fhir:v "Inera AB" ] ;
@@ -79,6 +79,21 @@
          ]
        ] ) ;
        fhir:reference [
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor> ;
+         fhir:reference [ fhir:v "StructureDefinition/tk-endpoint-payload-actor" ]
+       ] ;
+       fhir:name [ fhir:v "Aktör (payload actor)" ] ;
+       fhir:description [ fhir:v "Kanonisk URL med version (url|version) till den aktör i en interoperabilitetsspecifikation som API:et på denna nyttolast uppfyller, t.ex. en ActorDefinition eller en CapabilityStatement som beskriver aktören. Kan upprepas om API:et uppfyller flera aktörer. Se REQ-END-11." ] ;
+       fhir:isExample [ fhir:v false ]
+     ] [
+       fhir:extension ( [
+         fhir:url [ fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ] ;
+         fhir:value [
+           a fhir:string ;
+           fhir:v "StructureDefinition:extension"
+         ]
+       ] ) ;
+       fhir:reference [
          fhir:link <https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-capabilitystatement-responsible-organization> ;
          fhir:reference [ fhir:v "StructureDefinition/tk-capabilitystatement-responsible-organization" ]
        ] ;
@@ -129,6 +144,21 @@
        ] ;
        fhir:name [ fhir:v "CapabilityStatement: kind" ] ;
        fhir:description [ fhir:v "Söker CapabilityStatement-resurser efter kind (requirements = API-specifikation, instance = API-instans). Se REQ-MDL-4." ] ;
+       fhir:isExample [ fhir:v false ]
+     ] [
+       fhir:extension ( [
+         fhir:url [ fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ] ;
+         fhir:value [
+           a fhir:string ;
+           fhir:v "SearchParameter"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor> ;
+         fhir:reference [ fhir:v "SearchParameter/tk-endpoint-actor" ]
+       ] ;
+       fhir:name [ fhir:v "Endpoint: actor (aktör i en interoperabilitetsspecifikation)" ] ;
+       fhir:description [ fhir:v "Söker fram de Endpoint-resurser vars nyttolast (Endpoint.payload) uppfyller en angiven aktör, dvs. vars TKEndpointPayloadActor-extension namnger den angivna kanoniska URL:en. Se REQ-SRCH-10." ] ;
        fhir:isExample [ fhir:v false ]
      ] [
        fhir:extension ( [
@@ -230,7 +260,7 @@
          fhir:reference [ fhir:v "Organization/TKOrganizationExample" ]
        ] ;
        fhir:name [ fhir:v "Exempel: organisation i tjänstekatalogen" ] ;
-       fhir:description [ fhir:v "Exempel på en organisation som listar (\"har\") en ändpunkt i tjänstekatalogen." ] ;
+       fhir:description [ fhir:v "Exempel på en organisation som listar (\"har\") två ändpunkter för samma patientinformation i tjänstekatalogen, rangordnade med TKEndpointRank." ] ;
        fhir:isExample [ fhir:v true ] ;
        fhir:profile ( [
          fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-organization"^^xsd:anyURI ;
@@ -292,6 +322,25 @@
        fhir:profile ( [
          fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-organization"^^xsd:anyURI ;
          fhir:link <https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-organization>
+       ] )
+     ] [
+       fhir:extension ( [
+         fhir:url [ fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ] ;
+         fhir:value [
+           a fhir:string ;
+           fhir:v "Endpoint"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/Endpoint/TKEndpointEuApiExample> ;
+         fhir:reference [ fhir:v "Endpoint/TKEndpointEuApiExample" ]
+       ] ;
+       fhir:name [ fhir:v "Exempel: ändpunkt med aktör och rang" ] ;
+       fhir:description [ fhir:v "Exempel på en andra ändpunkt för samma patientinformation som TKEndpointExample, enligt EU:s Health Data API där API:et uppfyller aktören Resource Access Provider. Organisationen föredrar den första ändpunkten, så denna har rang 2." ] ;
+       fhir:isExample [ fhir:v true ] ;
+       fhir:profile ( [
+         fhir:v "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint"^^xsd:anyURI ;
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint>
        ] )
      ] [
        fhir:extension ( [
@@ -367,6 +416,21 @@
        ] ;
        fhir:name [ fhir:v "Organisationsnummer" ] ;
        fhir:description [ fhir:v "Identifierarsystemet för svenska organisationsnummer som tjänstekatalogen använder (REQ-ORG-2): samma system som E-hälsomyndighetens Organization Endpoint Writer kräver. Värdet anges som tio siffror utan bindestreck." ] ;
+       fhir:isExample [ fhir:v false ]
+     ] [
+       fhir:extension ( [
+         fhir:url [ fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ] ;
+         fhir:value [
+           a fhir:string ;
+           fhir:v "StructureDefinition:extension"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank> ;
+         fhir:reference [ fhir:v "StructureDefinition/tk-endpoint-rank" ]
+       ] ;
+       fhir:name [ fhir:v "Rangordning" ] ;
+       fhir:description [ fhir:v "Inbördes ordning mellan ändpunkter som kan användas för samma sak, t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två anslutningsvägar till samma system. 1 är den mest föredragna. Ordningen gäller bland de ändpunkter som en organisation listar (Organization.endpoint). Motsvarar NDH:s extension base-ext-endpoint-rank. Se REQ-END-9." ] ;
        fhir:isExample [ fhir:v false ]
      ] [
        fhir:extension ( [
@@ -622,6 +686,51 @@
        ] ;
        fhir:name [ fhir:v "URL till auktorisationsserver" ] ;
        fhir:description [ fhir:v "URL till den auktorisationsserver (t.ex. OAuth 2.0-token-endpoint) som klienter ska använda för att erhålla åtkomst till ändpunkten (Ändpunkt.urlTillAuktorisationsserver i informationsunderlaget). Relevant framför allt när Ändpunkt.säkerhetsmetod anger en OAuth 2.0-baserad metod." ] ;
+       fhir:isExample [ fhir:v false ]
+     ] [
+       fhir:extension ( [
+         fhir:url [ fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ] ;
+         fhir:value [
+           a fhir:string ;
+           fhir:v "CodeSystem"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status> ;
+         fhir:reference [ fhir:v "CodeSystem/tk-verification-status" ]
+       ] ;
+       fhir:name [ fhir:v "Verifieringsstatus (kodsystem)" ] ;
+       fhir:description [ fhir:v "Anger om uppgifterna i en post i tjänstekatalogen är verifierade. Samma koder som NDH:s NdhVerificationStatusCS. Preliminärt förslag: vad en verifiering omfattar och vem som gör den är inte fastställt." ] ;
+       fhir:isExample [ fhir:v false ]
+     ] [
+       fhir:extension ( [
+         fhir:url [ fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ] ;
+         fhir:value [
+           a fhir:string ;
+           fhir:v "ValueSet"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status> ;
+         fhir:reference [ fhir:v "ValueSet/tk-verification-status" ]
+       ] ;
+       fhir:name [ fhir:v "Verifieringsstatus (värdemängd)" ] ;
+       fhir:description [ fhir:v "Värden för verifieringsstatus. Extensible-bindning: använd en kod härifrån när någon passar." ] ;
+       fhir:isExample [ fhir:v false ]
+     ] [
+       fhir:extension ( [
+         fhir:url [ fhir:v "http://hl7.org/fhir/tools/StructureDefinition/resource-information"^^xsd:anyURI ] ;
+         fhir:value [
+           a fhir:string ;
+           fhir:v "StructureDefinition:extension"
+         ]
+       ] ) ;
+       fhir:reference [
+         fhir:link <https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status> ;
+         fhir:reference [ fhir:v "StructureDefinition/tk-endpoint-verification-status" ]
+       ] ;
+       fhir:name [ fhir:v "Verifieringsstatus för ändpunkt" ] ;
+       fhir:description [ fhir:v "Anger om uppgifterna om ändpunkten är verifierade. Motsvarar NDH:s extension base-ext-verification-status och använder samma koder. Se REQ-END-10." ] ;
        fhir:isExample [ fhir:v false ]
      ] [
        fhir:extension ( [

@@ -20,5 +20,16 @@
     "uses" : {
     },
     "ValueSet-tk-endpoint-security-method.html" : "Säkerhetsmetoder för tekniska ändpunkter"
+  },
+  {
+    "url" : "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status",
+    "version" : "0.2.0",
+    "status" : "draft",
+    "name" : "TKVerificationStatusCS",
+    "title" : "Verifieringsstatus (kodsystem)",
+    "description" : "Anger om uppgifterna i en post i tjänstekatalogen är verifierade. Samma koder som NDH:s NdhVerificationStatusCS. Preliminärt förslag: vad en verifiering omfattar och vem som gör den är inte fastställt.",
+    "uses" : {
+    },
+    "ValueSet-tk-verification-status.html" : "Verifieringsstatus (värdemängd)"
   }]
 }

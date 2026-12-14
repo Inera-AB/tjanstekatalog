@@ -14,5 +14,13 @@
     "name" : "TKEndpointSecurityMethodCS",
     "title" : "Säkerhetsmetoder för tekniska ändpunkter (kodsystem)",
     "description" : "Kodsystem som anger vilken säkerhetsmetod som skyddar en teknisk ändpunkt (Ändpunkt.säkerhetsmetod i informationsunderlaget). Preliminärt förslag, se REQ-END-6 i kravkatalogen."
+  },
+  {
+    "url" : "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status",
+    "version" : "0.2.0",
+    "status" : "draft",
+    "name" : "TKVerificationStatusCS",
+    "title" : "Verifieringsstatus (kodsystem)",
+    "description" : "Anger om uppgifterna i en post i tjänstekatalogen är verifierade. Samma koder som NDH:s NdhVerificationStatusCS. Preliminärt förslag: vad en verifiering omfattar och vem som gör den är inte fastställt."
   }]
 }

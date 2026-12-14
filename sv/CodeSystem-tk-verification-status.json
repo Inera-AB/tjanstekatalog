@@ -1,0 +1,50 @@
+{
+  "resourceType" : "CodeSystem",
+  "id" : "tk-verification-status",
+  "language" : "sv",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: CodeSystem tk-verification-status</b></p><a name=\"tk-verification-status\"> </a><a name=\"hctk-verification-status\"> </a><p>Detta case-sensitive kodsystem <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code> definierar följande koder:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Kod</b></td><td><b>Visning</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">complete<a name=\"tk-verification-status-complete\"> </a></td><td>Verifierad</td><td>Uppgifterna är verifierade.</td></tr><tr><td style=\"white-space:nowrap\">incomplete<a name=\"tk-verification-status-incomplete\"> </a></td><td>Inte verifierad</td><td>Uppgifterna är inte verifierade, eller verifieringen är inte klar.</td></tr><tr><td style=\"white-space:nowrap\">not-required<a name=\"tk-verification-status-not-required\"> </a></td><td>Verifiering krävs inte</td><td>Uppgifterna behöver inte verifieras.</td></tr></table></div>"
+  },
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status",
+  "version" : "0.2.0",
+  "name" : "TKVerificationStatusCS",
+  "title" : "Verifieringsstatus (kodsystem)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14T08:45:35+00:00",
+  "publisher" : "Inera AB",
+  "contact" : [{
+    "name" : "Inera AB",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.inera.se"
+    }]
+  }],
+  "description" : "Anger om uppgifterna i en post i tjänstekatalogen är verifierade. Samma koder som NDH:s NdhVerificationStatusCS. Preliminärt förslag: vad en verifiering omfattar och vem som gör den är inte fastställt.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "SE",
+      "display" : "Sweden"
+    }]
+  }],
+  "caseSensitive" : true,
+  "content" : "complete",
+  "count" : 3,
+  "concept" : [{
+    "code" : "complete",
+    "display" : "Verifierad",
+    "definition" : "Uppgifterna är verifierade."
+  },
+  {
+    "code" : "incomplete",
+    "display" : "Inte verifierad",
+    "definition" : "Uppgifterna är inte verifierade, eller verifieringen är inte klar."
+  },
+  {
+    "code" : "not-required",
+    "display" : "Verifiering krävs inte",
+    "definition" : "Uppgifterna behöver inte verifieras."
+  }]
+}

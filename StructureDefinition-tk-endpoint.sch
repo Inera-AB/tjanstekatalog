@@ -14,6 +14,8 @@
     <sch:rule context="f:Endpoint">
       <sch:assert test="count(f:extension[@url = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method']) &lt;= 1">extension with URL = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:extension[@url = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-authorization-server-url']) &lt;= 1">extension with URL = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-authorization-server-url': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank']) &lt;= 1">extension with URL = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank': maximum cardinality of 'extension' is 1</sch:assert>
+      <sch:assert test="count(f:extension[@url = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status']) &lt;= 1">extension with URL = 'https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status': maximum cardinality of 'extension' is 1</sch:assert>
       <sch:assert test="count(f:name) &gt;= 1">name: minimum cardinality of 'name' is 1</sch:assert>
       <sch:assert test="count(f:managingOrganization) &gt;= 1">managingOrganization: minimum cardinality of 'managingOrganization' is 1</sch:assert>
     </sch:rule>

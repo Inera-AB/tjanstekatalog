@@ -47,6 +47,13 @@
       ]
     },
     {
+      "url": "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor",
+      "title": "Aktör (payload actor)",
+      "types": [
+        "canonical"
+      ]
+    },
+    {
       "url": "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile",
       "title": "Stödd specifikation (payload profile)",
       "types": [
@@ -54,8 +61,22 @@
       ]
     },
     {
+      "url": "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank",
+      "title": "Rangordning",
+      "types": [
+        "positiveInt"
+      ]
+    },
+    {
       "url": "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method",
       "title": "Säkerhetsmetod",
+      "types": [
+        "CodeableConcept"
+      ]
+    },
+    {
+      "url": "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status",
+      "title": "Verifieringsstatus för ändpunkt",
       "types": [
         "CodeableConcept"
       ]
@@ -156,10 +177,19 @@
     "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-authorization-server-url": [
       "Endpoint"
     ],
+    "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor": [
+      "Endpoint.payload"
+    ],
     "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-profile": [
       "Endpoint.payload"
     ],
+    "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank": [
+      "Endpoint"
+    ],
     "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method": [
+      "Endpoint"
+    ],
+    "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status": [
       "Endpoint"
     ]
   }

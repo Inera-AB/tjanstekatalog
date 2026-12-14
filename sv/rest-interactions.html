@@ -49,7 +49,7 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"[&quot;8&quot;]"}
+    <style type="text/css">h2{--heading-prefix:"8"}
     h3,h4,h5,h6{--heading-prefix:"8"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
@@ -186,6 +186,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
   <li><a href="#sök-ändpunkter-för-en-organisation" id="markdown-toc-sök-ändpunkter-för-en-organisation">Sök ändpunkter för en organisation</a></li>
   <li><a href="#organisationsidentifierare" id="markdown-toc-organisationsidentifierare">Organisationsidentifierare</a></li>
   <li><a href="#sökkonventioner" id="markdown-toc-sökkonventioner">Sökkonventioner</a></li>
+  <li><a href="#flera-ändpunkter-för-samma-sak" id="markdown-toc-flera-ändpunkter-för-samma-sak">Flera ändpunkter för samma sak</a></li>
   <li><a href="#kanoniska-referenser-och-versioner" id="markdown-toc-kanoniska-referenser-och-versioner">Kanoniska referenser och versioner</a></li>
   <li><a href="#distribution-och-synkronisering" id="markdown-toc-distribution-och-synkronisering">Distribution och synkronisering</a></li>
 </ul>
@@ -212,7 +213,7 @@ h6:before{color:silver;counter-increment:more-detail;content:var(--heading-prefi
     <tr>
       <td><a href="StructureDefinition-tk-endpoint.html">TKEndpoint</a></td>
       <td>read, search-type (externt); create, update (endast internt)</td>
-      <td><code class="language-plaintext highlighter-rouge">organization</code> (standard, "förvaltar"), <a href="SearchParameter-tk-endpoint-listed-by.html"><code class="language-plaintext highlighter-rouge">listed-by</code></a> (egen, "har"), <code class="language-plaintext highlighter-rouge">status</code>, <a href="SearchParameter-tk-endpoint-implements.html"><code class="language-plaintext highlighter-rouge">implements</code></a> (stödd interoperabilitetsspecifikation), <code class="language-plaintext highlighter-rouge">identifier</code>, <code class="language-plaintext highlighter-rouge">_id</code>, <code class="language-plaintext highlighter-rouge">_lastUpdated</code>; <code class="language-plaintext highlighter-rouge">_history</code></td>
+      <td><code class="language-plaintext highlighter-rouge">organization</code> (standard, "förvaltar"), <a href="SearchParameter-tk-endpoint-listed-by.html"><code class="language-plaintext highlighter-rouge">listed-by</code></a> (egen, "har"), <code class="language-plaintext highlighter-rouge">status</code>, <a href="SearchParameter-tk-endpoint-implements.html"><code class="language-plaintext highlighter-rouge">implements</code></a> (stödd interoperabilitetsspecifikation), <a href="SearchParameter-tk-endpoint-actor.html"><code class="language-plaintext highlighter-rouge">actor</code></a> (aktör i en specifikation), <code class="language-plaintext highlighter-rouge">identifier</code>, <code class="language-plaintext highlighter-rouge">_id</code>, <code class="language-plaintext highlighter-rouge">_lastUpdated</code>; <code class="language-plaintext highlighter-rouge">_history</code></td>
       <td><a href="CapabilityStatement-tk-search-api.html">TKSearchAPI</a> externt, <a href="CapabilityStatement-tk-admin-api.html">TKAdminAPI</a> internt</td>
     </tr>
     <tr>
@@ -434,13 +435,36 @@ användas om <code class="language-plaintext highlighter-rouge">status = active<
 
 <hr />
 
+<h3 id="flera-ändpunkter-för-samma-sak">Flera ändpunkter för samma sak</h3>
+
+<p>En organisation kan lista flera ändpunkter som kan användas för samma sak,
+t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två
+anslutningsvägar till samma system. Ändpunkternas inbördes ordning anges med
+extensionen <a href="StructureDefinition-tk-endpoint-rank.html">TKEndpointRank</a>, där
+1 är den mest föredragna (REQ-END-9). Klienten</p>
+
+<ol>
+  <li>hämtar organisationens ändpunkter, t.ex. med
+<code class="language-plaintext highlighter-rouge">GET [base]/Endpoint?listed-by=Organization/[id]&amp;status=active</code>,</li>
+  <li>behåller de ändpunkter den kan använda, efter <code class="language-plaintext highlighter-rouge">connectionType</code>,
+<code class="language-plaintext highlighter-rouge">payload</code> och aktör, och vars <code class="language-plaintext highlighter-rouge">period</code> gäller nu,</li>
+  <li>väljer den med lägst rang. Ändpunkter utan rang kommer efter dem som har
+rang.</li>
+</ol>
+
+<p>Servern sorterar inte på rang; det gör klienten.</p>
+
+<hr />
+
 <h3 id="kanoniska-referenser-och-versioner">Kanoniska referenser och versioner</h3>
 
-<p><code class="language-plaintext highlighter-rouge">CapabilityStatement.instantiates</code> och extensionen
-<a href="StructureDefinition-tk-endpoint-payload-profile.html">TKEndpointPayloadProfile</a>
+<p><code class="language-plaintext highlighter-rouge">CapabilityStatement.instantiates</code> och extensionerna
+<a href="StructureDefinition-tk-endpoint-payload-profile.html">TKEndpointPayloadProfile</a> och
+<a href="StructureDefinition-tk-endpoint-payload-actor.html">TKEndpointPayloadActor</a>
 är av datatypen <code class="language-plaintext highlighter-rouge">canonical</code>. Sökparametrarna
-<a href="SearchParameter-tk-capabilitystatement-instantiates.html"><code class="language-plaintext highlighter-rouge">instantiates</code></a> och
-<a href="SearchParameter-tk-endpoint-implements.html"><code class="language-plaintext highlighter-rouge">implements</code></a> är därför av typen
+<a href="SearchParameter-tk-capabilitystatement-instantiates.html"><code class="language-plaintext highlighter-rouge">instantiates</code></a>,
+<a href="SearchParameter-tk-endpoint-implements.html"><code class="language-plaintext highlighter-rouge">implements</code></a> och
+<a href="SearchParameter-tk-endpoint-actor.html"><code class="language-plaintext highlighter-rouge">actor</code></a> är därför av typen
 <code class="language-plaintext highlighter-rouge">reference</code>, som FHIR använder för sökning på kanoniska referenser
 (REQ-SRCH-6):</p>
 
@@ -469,6 +493,7 @@ användas om <code class="language-plaintext highlighter-rouge">status = active<
 
 <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>GET [base]/CapabilityStatement?kind=instance&amp;instantiates=https://fhir.inera.se/ig/patientinformation/ImplementationGuide/inera.patientinformation
 GET [base]/Endpoint?implements=https://fhir.inera.se/ig/patientinformation/ImplementationGuide/inera.patientinformation|1.0.0
+GET [base]/Endpoint?actor=http://hl7.eu/fhir/health-data-api/CapabilityStatement/resource-access-provider-eu-api
 </code></pre></div></div>
 
 <p>Flera versioner av samma API-specifikation får finnas samtidigt.
@@ -607,8 +632,8 @@ beskrivs under <a href="roles-and-responsibilities.html">Roller och ansvar</a>
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.infra.tjanstekatalog#0.2.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-20 14:04:00 +0000">
-    2026-11-20
+  <span title="2026-12-14 08:45:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

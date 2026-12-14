@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<CodeSystem xmlns="http://hl7.org/fhir">
+  <id value="tk-verification-status"/>
+  <language value="sv"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Genererad berättande text: CodeSystem tk-verification-status</b></p><a name="tk-verification-status"> </a><a name="hctk-verification-status"> </a><p>Detta case-sensitive kodsystem <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code> definierar följande koder:</p><table class="codes"><tr><td style="white-space:nowrap"><b>Kod</b></td><td><b>Visning</b></td><td><b>Definition</b></td></tr><tr><td style="white-space:nowrap">complete<a name="tk-verification-status-complete"> </a></td><td>Verifierad</td><td>Uppgifterna är verifierade.</td></tr><tr><td style="white-space:nowrap">incomplete<a name="tk-verification-status-incomplete"> </a></td><td>Inte verifierad</td><td>Uppgifterna är inte verifierade, eller verifieringen är inte klar.</td></tr><tr><td style="white-space:nowrap">not-required<a name="tk-verification-status-not-required"> </a></td><td>Verifiering krävs inte</td><td>Uppgifterna behöver inte verifieras.</td></tr></table></div>
+  </text>
+  <url value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+  <version value="0.2.0"/>
+  <name value="TKVerificationStatusCS"/>
+  <title value="Verifieringsstatus (kodsystem)"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14T08:45:35+00:00"/>
+  <publisher value="Inera AB"/>
+  <contact>
+    <name value="Inera AB"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.inera.se"/>
+    </telecom>
+  </contact>
+  <description value="Anger om uppgifterna i en post i tjänstekatalogen är verifierade. Samma koder som NDH:s NdhVerificationStatusCS. Preliminärt förslag: vad en verifiering omfattar och vem som gör den är inte fastställt."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="SE"/>
+      <display value="Sweden"/>
+    </coding>
+  </jurisdiction>
+  <caseSensitive value="true"/>
+  <content value="complete"/>
+  <count value="3"/>
+  <concept>
+    <code value="complete"/>
+    <display value="Verifierad"/>
+    <definition value="Uppgifterna är verifierade."/>
+  </concept>
+  <concept>
+    <code value="incomplete"/>
+    <display value="Inte verifierad"/>
+    <definition value="Uppgifterna är inte verifierade, eller verifieringen är inte klar."/>
+  </concept>
+  <concept>
+    <code value="not-required"/>
+    <display value="Verifiering krävs inte"/>
+    <definition value="Uppgifterna behöver inte verifieras."/>
+  </concept>
+</CodeSystem>

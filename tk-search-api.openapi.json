@@ -357,6 +357,14 @@
             }
           },
           {
+            "name": "actor",
+            "in": "query",
+            "description": "Söker fram de Endpoint-resurser vars nyttolast (Endpoint.payload) uppfyller en angiven aktör i en interoperabilitetsspecifikation, dvs. vars TKEndpointPayloadActor-extension (payload.extension) namnger den angivna kanoniska URL:en (en ActorDefinition eller en CapabilityStatement som beskriver aktören). Värdet anges som kanonisk URL, som matchar alla versioner, eller som `url|version`, som bara matchar den angivna versionen. Se REQ-SRCH-6 och REQ-SRCH-10.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "_id",
             "in": "query",
             "description": "Logical id of this artifact",

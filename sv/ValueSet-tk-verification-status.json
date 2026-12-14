@@ -1,0 +1,37 @@
+{
+  "resourceType" : "ValueSet",
+  "id" : "tk-verification-status",
+  "language" : "sv",
+  "text" : {
+    "status" : "generated",
+    "div" : "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Genererad berättande text: ValueSet tk-verification-status</b></p><a name=\"tk-verification-status\"> </a><a name=\"hctk-verification-status\"> </a><ul><li>Include alla koder som definieras i <a href=\"CodeSystem-tk-verification-status.html\"><code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code></a><span title=\"Versionen är inte uttryckligen angiven, vilket innebär att den är fast till den version som tillhandahålls i denna specifikation\"> version &#x1F4E6;0.2.0</span></li></ul></div>"
+  },
+  "url" : "https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status",
+  "version" : "0.2.0",
+  "name" : "TKVerificationStatusVS",
+  "title" : "Verifieringsstatus (värdemängd)",
+  "status" : "draft",
+  "experimental" : false,
+  "date" : "2026-12-14T08:45:35+00:00",
+  "publisher" : "Inera AB",
+  "contact" : [{
+    "name" : "Inera AB",
+    "telecom" : [{
+      "system" : "url",
+      "value" : "https://www.inera.se"
+    }]
+  }],
+  "description" : "Värden för verifieringsstatus. Extensible-bindning: använd en kod härifrån när någon passar.",
+  "jurisdiction" : [{
+    "coding" : [{
+      "system" : "urn:iso:std:iso:3166",
+      "code" : "SE",
+      "display" : "Sweden"
+    }]
+  }],
+  "compose" : {
+    "include" : [{
+      "system" : "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"
+    }]
+  }
+}

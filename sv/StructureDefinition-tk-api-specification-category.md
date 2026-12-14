@@ -67,7 +67,7 @@ Andra representationer av profilen: [CSV](../StructureDefinition-tk-api-specific
   "name" : "TKAPISpecificationCategory",
   "title" : "Specifikationskategori",
   "status" : "draft",
-  "date" : "2026-11-20T14:04:39+00:00",
+  "date" : "2026-12-14T08:45:35+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",

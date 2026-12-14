@@ -49,7 +49,7 @@
 	  <script type="text/javascript" src="assets/js/prism-fhirpath.js"></script>
 	  <script type="text/javascript" src="assets/js/prism-cql.js"></script>
     <script type="text/javascript" src="assets/js/mermaid-init.js"></script>
-    <style type="text/css">h2{--heading-prefix:"[&quot;5&quot;]"}
+    <style type="text/css">h2{--heading-prefix:"5"}
     h3,h4,h5,h6{--heading-prefix:"5"}</style>
     <div id="segment-header" class="segment">  <!-- segment-header -->
       <div class="container">  <!-- container -->
@@ -265,8 +265,8 @@ problem.</p>
     <tr>
       <td>REQ-SRCH-6</td>
       <td>SKA</td>
-      <td><code class="language-plaintext highlighter-rouge">instantiates</code> och <code class="language-plaintext highlighter-rouge">implements</code> är av typen <code class="language-plaintext highlighter-rouge">reference</code> och SKA godta en kanonisk URL (matchar alla versioner) och <code class="language-plaintext highlighter-rouge">url\|version</code> (matchar endast den versionen). Literala referenser (<code class="language-plaintext highlighter-rouge">CapabilityStatement/[id]</code>) stöds inte.</td>
-      <td><a href="SearchParameter-tk-capabilitystatement-instantiates.html">SearchParameter: instantiates</a>, <a href="SearchParameter-tk-endpoint-implements.html">SearchParameter: implements</a></td>
+      <td><code class="language-plaintext highlighter-rouge">instantiates</code>, <code class="language-plaintext highlighter-rouge">implements</code> och <code class="language-plaintext highlighter-rouge">actor</code> är av typen <code class="language-plaintext highlighter-rouge">reference</code> och SKA godta en kanonisk URL (matchar alla versioner) och <code class="language-plaintext highlighter-rouge">url\|version</code> (matchar endast den versionen). Literala referenser (<code class="language-plaintext highlighter-rouge">CapabilityStatement/[id]</code>) stöds inte.</td>
+      <td><a href="SearchParameter-tk-capabilitystatement-instantiates.html">SearchParameter: instantiates</a>, <a href="SearchParameter-tk-endpoint-implements.html">SearchParameter: implements</a>, <a href="SearchParameter-tk-endpoint-actor.html">SearchParameter: actor</a></td>
     </tr>
     <tr>
       <td>REQ-SRCH-7</td>
@@ -285,6 +285,12 @@ problem.</p>
       <td>SKA</td>
       <td>Sök-API:t SKA stödja de sökparametrar som deklareras i TKSearchAPI, inklusive <code class="language-plaintext highlighter-rouge">_include=Organization:endpoint</code>, <code class="language-plaintext highlighter-rouge">partof</code>, <code class="language-plaintext highlighter-rouge">active</code>, <code class="language-plaintext highlighter-rouge">_count</code> och sidindelning. <code class="language-plaintext highlighter-rouge">name</code> SKA stödja <code class="language-plaintext highlighter-rouge">:contains</code> och <code class="language-plaintext highlighter-rouge">:exact</code>. Följer IHE mCSD (ITI-90).</td>
       <td><a href="CapabilityStatement-tk-search-api.html">TKSearchAPI</a></td>
+    </tr>
+    <tr>
+      <td>REQ-SRCH-10</td>
+      <td>BÖR</td>
+      <td>Servern BÖR stödja sökning av <code class="language-plaintext highlighter-rouge">Endpoint</code> efter aktör i en interoperabilitetsspecifikation (<code class="language-plaintext highlighter-rouge">actor</code>), med samma matchning som <code class="language-plaintext highlighter-rouge">implements</code>.</td>
+      <td><a href="SearchParameter-tk-endpoint-actor.html">SearchParameter: actor</a></td>
     </tr>
   </tbody>
 </table>
@@ -348,6 +354,24 @@ problem.</p>
       <td>SKA</td>
       <td>Minst ett protokoll ändpunkten stödjer SKA anges.</td>
       <td><a href="StructureDefinition-tk-endpoint.html">TKEndpoint</a><code class="language-plaintext highlighter-rouge">.connectionType</code></td>
+    </tr>
+    <tr>
+      <td>REQ-END-9</td>
+      <td>BÖR (villkorat)</td>
+      <td>Om en organisation listar flera ändpunkter som kan användas för samma sak, t.ex. samma information via tjänstekontrakt och FHIR eller två anslutningsvägar till samma system, BÖR deras inbördes ordning anges som rang (1 = mest föredragen). Klienten BÖR välja den med lägst rang bland dem den kan använda; ändpunkter utan rang kommer sist.</td>
+      <td><a href="StructureDefinition-tk-endpoint-rank.html">TKEndpointRank</a></td>
+    </tr>
+    <tr>
+      <td>REQ-END-10</td>
+      <td>FÅR</td>
+      <td>Om uppgifterna om ändpunkten är verifierade FÅR anges med samma koder som NDH. Vad en verifiering omfattar är inte fastställt.</td>
+      <td><a href="StructureDefinition-tk-endpoint-verification-status.html">TKEndpointVerificationStatus</a></td>
+    </tr>
+    <tr>
+      <td>REQ-END-11</td>
+      <td>BÖR (villkorat)</td>
+      <td>Om en specifikation som API:et följer definierar aktörer BÖR den eller de aktörer API:et uppfyller anges per nyttolast, som <code class="language-plaintext highlighter-rouge">url\|version</code> till en ActorDefinition eller CapabilityStatement.</td>
+      <td><a href="StructureDefinition-tk-endpoint-payload-actor.html">TKEndpointPayloadActor</a></td>
     </tr>
   </tbody>
 </table>
@@ -779,8 +803,8 @@ eller id.</p>
           IG © 2026+ <a style="color:var(--footer-hyperlink-text-color)" href="https://www.inera.se">Inera AB</a>.  
           Paket inera.infra.tjanstekatalog#0.2.0 baserat på <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>.
           Genererad 
-  <span title="2026-11-20 14:04:00 +0000">
-    2026-11-20
+  <span title="2026-12-14 08:45:00 +0000">
+    2026-12-14
   </span>
 
           <br/>

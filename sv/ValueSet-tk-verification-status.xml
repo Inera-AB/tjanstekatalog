@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ValueSet xmlns="http://hl7.org/fhir">
+  <id value="tk-verification-status"/>
+  <language value="sv"/>
+  <text>
+    <status value="generated"/><div xmlns="http://www.w3.org/1999/xhtml"><p class="res-header-id"><b>Genererad berättande text: ValueSet tk-verification-status</b></p><a name="tk-verification-status"> </a><a name="hctk-verification-status"> </a><ul><li>Include alla koder som definieras i <a href="CodeSystem-tk-verification-status.html"><code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code></a><span title="Versionen är inte uttryckligen angiven, vilket innebär att den är fast till den version som tillhandahålls i denna specifikation"> version &#x1F4E6;0.2.0</span></li></ul></div>
+  </text>
+  <url value="https://fhir.inera.se/ig/tjanstekatalog/ValueSet/tk-verification-status"/>
+  <version value="0.2.0"/>
+  <name value="TKVerificationStatusVS"/>
+  <title value="Verifieringsstatus (värdemängd)"/>
+  <status value="draft"/>
+  <experimental value="false"/>
+  <date value="2026-12-14T08:45:35+00:00"/>
+  <publisher value="Inera AB"/>
+  <contact>
+    <name value="Inera AB"/>
+    <telecom>
+      <system value="url"/>
+      <value value="https://www.inera.se"/>
+    </telecom>
+  </contact>
+  <description value="Värden för verifieringsstatus. Extensible-bindning: använd en kod härifrån när någon passar."/>
+  <jurisdiction>
+    <coding>
+      <system value="urn:iso:std:iso:3166"/>
+      <code value="SE"/>
+      <display value="Sweden"/>
+    </coding>
+  </jurisdiction>
+  <compose>
+    <include>
+      <system value="https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status"/>
+    </include>
+  </compose>
+</ValueSet>

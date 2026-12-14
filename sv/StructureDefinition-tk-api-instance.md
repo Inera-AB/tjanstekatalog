@@ -185,7 +185,7 @@ Andra representationer av profilen: [CSV](../StructureDefinition-tk-api-instance
       "constraint" : [{
         "key" : "tk-canonical-versioned",
         "severity" : "error",
-        "human" : "Referensen till API-specifikationen anger version: url|version, t.ex. https://example.org/spec|1.0.0.",
+        "human" : "Den kanoniska referensen anger version: url|version, t.ex. https://example.org/spec|1.0.0.",
         "expression" : "matches('^[^|]+[|][^|]+$')",
         "source" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-api-instance"
       }],

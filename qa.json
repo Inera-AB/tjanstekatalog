@@ -6,15 +6,15 @@
   "status" : "draft",
   "package-id" : "inera.infra.tjanstekatalog",
   "ig-ver" : "0.2.0",
-  "date" : "Fri, 20 Nov, 2026 14:04:39 +0000",
-  "dateISO8601" : "2026-11-20T14:04:39+00:00",
+  "date" : "Mon, 14 Dec, 2026 08:45:35 +0000",
+  "dateISO8601" : "2026-12-14T08:45:35+00:00",
   "errs" : 0,
-  "warnings" : 19,
-  "hints" : 108,
+  "warnings" : 24,
+  "hints" : 127,
   "broken-links" : 0,
   "suppressed-hints" : 1,
-  "suppressed-warnings" : 148,
+  "suppressed-warnings" : 158,
   "version" : "5.0.0",
   "tool" : "6.0.0-snapshot1 (3)",
-  "maxMemory" : 1446941816
+  "maxMemory" : 741092720
 }

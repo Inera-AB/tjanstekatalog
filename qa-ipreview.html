@@ -17,7 +17,11 @@
 <code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-endpoint-security-method</code>        </a>
       </li>
       <li>
-        <a href="ValueSet-tk-endpoint-security-method.html">
+        <a href="Endpoint-TKEndpointExample.html">
+<code>https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status</code>        </a>
+      </li>
+      <li>
+        <a href="ValueSet-tk-verification-status.html">
 <code>urn:iso:std:iso:3166</code>        </a>
       </li>
     </ul>
@@ -41,12 +45,14 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
 
               <li>
                 <a href="http://terminology.hl7.org/7.5.0/CodeSystem-endpoint-connection-type.html">Endpoint Connection Type</a>
-:                 <a href="Endpoint-TKEndpointExample.html">Exempelregionens patientinformations-API</a>
+:                 <a href="Endpoint-TKEndpointEuApiExample.html">Exempelregionens patientinformation enligt EU Health Data API</a>
+ and                 <a href="Endpoint-TKEndpointExample.html">Exempelregionens patientinformations-API</a>
               </li>
 
               <li>
                 <a href="http://terminology.hl7.org/7.5.0/CodeSystem-endpoint-payload-type.html">Endpoint Payload Type</a>
-:                 <a href="Endpoint-TKEndpointExample.html">Exempelregionens patientinformations-API</a>
+:                 <a href="Endpoint-TKEndpointEuApiExample.html">Exempelregionens patientinformation enligt EU Health Data API</a>
+ and                 <a href="Endpoint-TKEndpointExample.html">Exempelregionens patientinformations-API</a>
               </li>
 
 
@@ -72,7 +78,7 @@ This material derives from the HL7 Terminology (THO). THO is copyright &copy;198
           Paket inera.infra.tjanstekatalog#0.2.0 baserat på FHIR 5.0.0.
           Genererad 
   
-    2026-11-20
+    2026-12-14
   
 
           
@@ -125,13 +131,24 @@ Tjänstekatalogen - Lokal utvecklingsbygge (v0.2.0) byggt av FHIR (HL7&reg; FHIR
       </tr>
       <tr>
         <td>
-          <a href="Endpoint-TKEndpointExample.html">web</a>
+          <a href="Endpoint-TKEndpointEuApiExample.html">web</a>
         </td>
         <td>
-          <a href="https://api.exempelregionen.se/patientinformation/fhir">api.exempelregionen.se</a>
+          <a href="https://api.exempelregionen.se/eu-health-data/fhir">api.exempelregionen.se</a>
         </td>
         <td>
-          <a href="https://api.exempelregionen.se/patientinformation/fhir">https://api.exempelregionen.se/patientinformation/fhir</a>
+          <a href="https://api.exempelregionen.se/eu-health-data/fhir">https://api.exempelregionen.se/eu-health-data/fhir</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="Endpoint-TKEndpointEuApiExample.html">web</a>
+        </td>
+        <td>
+          <a href="https://auth.exempelregionen.se/oauth2/token">auth.exempelregionen.se</a>
+        </td>
+        <td>
+          <a href="https://auth.exempelregionen.se/oauth2/token">https://auth.exempelregionen.se/oauth2/token</a>
         </td>
       </tr>
       <tr>
@@ -139,10 +156,10 @@ Tjänstekatalogen - Lokal utvecklingsbygge (v0.2.0) byggt av FHIR (HL7&reg; FHIR
           <a href="Endpoint-TKEndpointExample.html">web</a>
         </td>
         <td>
-          <a href="https://auth.exempelregionen.se/oauth2/token">auth.exempelregionen.se</a>
+          <a href="https://api.exempelregionen.se/patientinformation/fhir">api.exempelregionen.se</a>
         </td>
         <td>
-          <a href="https://auth.exempelregionen.se/oauth2/token">https://auth.exempelregionen.se/oauth2/token</a>
+          <a href="https://api.exempelregionen.se/patientinformation/fhir">https://api.exempelregionen.se/patientinformation/fhir</a>
         </td>
       </tr>
       <tr>
@@ -223,6 +240,7 @@ Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/Capabili
         <td>
 Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-capabilitystatement-instantiates">CapabilityStatement: instantiates</a>
 ,           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-implements">Endpoint: implements</a>
+,           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor">Endpoint: actor</a>
         </td>
       </tr>
       <tr>
@@ -235,6 +253,20 @@ Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchPa
         <td>
 Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-capabilitystatement-instantiates">CapabilityStatement: instantiates</a>
 ,           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-implements">Endpoint: implements</a>
+,           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor">Endpoint: actor</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="Requirements-tk-tjanstekatalog-requirements.html">web</a>
+        </td>
+        <td>
+          <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor">fhir.inera.se</a>
+        </td>
+        <td>
+Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-capabilitystatement-instantiates">CapabilityStatement: instantiates</a>
+,           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-implements">Endpoint: implements</a>
+,           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor">Endpoint: actor</a>
         </td>
       </tr>
       <tr>
@@ -277,6 +309,17 @@ Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/Capabili
           <a href="Requirements-tk-tjanstekatalog-requirements.html">web</a>
         </td>
         <td>
+          <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor">fhir.inera.se</a>
+        </td>
+        <td>
+Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/SearchParameter/tk-endpoint-actor">Endpoint: actor</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="Requirements-tk-tjanstekatalog-requirements.html">web</a>
+        </td>
+        <td>
           <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-security-method">fhir.inera.se</a>
         </td>
         <td>
@@ -292,6 +335,39 @@ Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/Structur
         </td>
         <td>
 Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-authorization-server-url">URL till auktorisationsserver</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="Requirements-tk-tjanstekatalog-requirements.html">web</a>
+        </td>
+        <td>
+          <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank">fhir.inera.se</a>
+        </td>
+        <td>
+Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank">Rangordning</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="Requirements-tk-tjanstekatalog-requirements.html">web</a>
+        </td>
+        <td>
+          <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status">fhir.inera.se</a>
+        </td>
+        <td>
+Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status">Verifieringsstatus för ändpunkt</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <a href="Requirements-tk-tjanstekatalog-requirements.html">web</a>
+        </td>
+        <td>
+          <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor">fhir.inera.se</a>
+        </td>
+        <td>
+Uppfylld av:           <a href="https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-payload-actor">Aktör (payload actor)</a>
         </td>
       </tr>
       <tr>
@@ -812,8 +888,8 @@ FHIR på Inera <span aria-hidden="true">↗</span>          </a>
           Paket inera.infra.tjanstekatalog#0.2.0 baserat på           <a style="color: var(--footer-hyperlink-text-color)" href="http://hl7.org/fhir/R5/">FHIR 5.0.0</a>
 .
           Genererad 
-            <span title="2026-11-20 14:04:00 +0000">
-    2026-11-20
+            <span title="2026-12-14 08:45:00 +0000">
+    2026-12-14
   </span>
 
 

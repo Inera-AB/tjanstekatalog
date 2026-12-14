@@ -16,7 +16,9 @@ Exempelregionens patientinformations-API (HL7 FHIR): https://api.exempelregionen
 | Payload: | * Payload Type: Any
  | | |
 | Managed By: | [Exempelregionen (urn:oid:1.2.752.29.4.19#HSA-id#SE2321000016-1003)](Organization-TKOrganizationExample.md) | | |
+| [Verifieringsstatus för ändpunkt](StructureDefinition-tk-endpoint-verification-status.md) | Verifierad | | |
 | [Säkerhetsmetod](StructureDefinition-tk-endpoint-security-method.md) | OAuth 2.0 client credentials | | |
+| [Rangordning](StructureDefinition-tk-endpoint-rank.md) | 1 | | |
 | [URL till auktorisationsserver](StructureDefinition-tk-endpoint-authorization-server-url.md) | [https://auth.exempelregionen.se/oauth2/token](https://auth.exempelregionen.se/oauth2/token) | | |
 
 
@@ -42,6 +44,20 @@ Exempelregionens patientinformations-API (HL7 FHIR): https://api.exempelregionen
   {
     "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-authorization-server-url",
     "valueUrl" : "https://auth.exempelregionen.se/oauth2/token"
+  },
+  {
+    "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-rank",
+    "valuePositiveInt" : 1
+  },
+  {
+    "url" : "https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint-verification-status",
+    "valueCodeableConcept" : {
+      "coding" : [{
+        "system" : "https://fhir.inera.se/ig/tjanstekatalog/CodeSystem/tk-verification-status",
+        "code" : "complete",
+        "display" : "Verifierad"
+      }]
+    }
   }],
   "identifier" : [{
     "system" : "http://electronichealth.se/fhir/NDI/Endpoint",

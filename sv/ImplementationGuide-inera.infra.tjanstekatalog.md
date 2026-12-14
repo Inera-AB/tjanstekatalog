@@ -14,7 +14,7 @@
   "name" : "IneraTjanstekatalog",
   "title" : "Tjänstekatalogen",
   "status" : "draft",
-  "date" : "2026-11-20T14:04:39+00:00",
+  "date" : "2026-12-14T08:45:35+00:00",
   "publisher" : "Inera AB",
   "contact" : [{
     "name" : "Inera AB",
@@ -55,6 +55,22 @@
       "valueCode" : "hl7.fhir.uv.tools.r5#1.3.0"
     }],
     "resource" : [{
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:extension"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-tk-endpoint-payload-actor.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/tk-endpoint-payload-actor"
+      },
+      "name" : "Aktör (payload actor)",
+      "description" : "Kanonisk URL med version (url|version) till den aktör i en interoperabilitetsspecifikation som API:et på denna nyttolast uppfyller, t.ex. en ActorDefinition eller en CapabilityStatement som beskriver aktören. Kan upprepas om API:et uppfyller flera aktörer. Se REQ-END-11.",
+      "isExample" : false
+    },
+    {
       "extension" : [{
         "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
         "valueString" : "StructureDefinition:extension"
@@ -116,6 +132,22 @@
       },
       "name" : "CapabilityStatement: kind",
       "description" : "Söker CapabilityStatement-resurser efter kind (requirements = API-specifikation, instance = API-instans). Se REQ-MDL-4.",
+      "isExample" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "SearchParameter"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "SearchParameter-tk-endpoint-actor.html"
+      }],
+      "reference" : {
+        "reference" : "SearchParameter/tk-endpoint-actor"
+      },
+      "name" : "Endpoint: actor (aktör i en interoperabilitetsspecifikation)",
+      "description" : "Söker fram de Endpoint-resurser vars nyttolast (Endpoint.payload) uppfyller en angiven aktör, dvs. vars TKEndpointPayloadActor-extension namnger den angivna kanoniska URL:en. Se REQ-SRCH-10.",
       "isExample" : false
     },
     {
@@ -214,7 +246,7 @@
         "reference" : "Organization/TKOrganizationExample"
       },
       "name" : "Exempel: organisation i tjänstekatalogen",
-      "description" : "Exempel på en organisation som listar (\"har\") en ändpunkt i tjänstekatalogen.",
+      "description" : "Exempel på en organisation som listar (\"har\") två ändpunkter för samma patientinformation i tjänstekatalogen, rangordnade med TKEndpointRank.",
       "isExample" : true,
       "profile" : ["https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-organization"]
     },
@@ -268,6 +300,23 @@
       "description" : "Exempel på en vårdenhet under Exempelregionen. Enheten har eget HSA-id men inget eget organisationsnummer; den juridiska personen nås via partOf.",
       "isExample" : true,
       "profile" : ["https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-organization"]
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "Endpoint"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "Endpoint-TKEndpointEuApiExample.html"
+      }],
+      "reference" : {
+        "reference" : "Endpoint/TKEndpointEuApiExample"
+      },
+      "name" : "Exempel: ändpunkt med aktör och rang",
+      "description" : "Exempel på en andra ändpunkt för samma patientinformation som TKEndpointExample, enligt EU:s Health Data API där API:et uppfyller aktören Resource Access Provider. Organisationen föredrar den första ändpunkten, så denna har rang 2.",
+      "isExample" : true,
+      "profile" : ["https://fhir.inera.se/ig/tjanstekatalog/StructureDefinition/tk-endpoint"]
     },
     {
       "extension" : [{
@@ -347,6 +396,22 @@
       },
       "name" : "Organisationsnummer",
       "description" : "Identifierarsystemet för svenska organisationsnummer som tjänstekatalogen använder (REQ-ORG-2): samma system som E-hälsomyndighetens Organization Endpoint Writer kräver. Värdet anges som tio siffror utan bindestreck.",
+      "isExample" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:extension"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-tk-endpoint-rank.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/tk-endpoint-rank"
+      },
+      "name" : "Rangordning",
+      "description" : "Inbördes ordning mellan ändpunkter som kan användas för samma sak, t.ex. samma information via ett tjänstekontrakt och via FHIR, eller två anslutningsvägar till samma system. 1 är den mest föredragna. Ordningen gäller bland de ändpunkter som en organisation listar (Organization.endpoint). Motsvarar NDH:s extension base-ext-endpoint-rank. Se REQ-END-9.",
       "isExample" : false
     },
     {
@@ -619,6 +684,54 @@
       },
       "name" : "URL till auktorisationsserver",
       "description" : "URL till den auktorisationsserver (t.ex. OAuth 2.0-token-endpoint) som klienter ska använda för att erhålla åtkomst till ändpunkten (Ändpunkt.urlTillAuktorisationsserver i informationsunderlaget). Relevant framför allt när Ändpunkt.säkerhetsmetod anger en OAuth 2.0-baserad metod.",
+      "isExample" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "CodeSystem"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "CodeSystem-tk-verification-status.html"
+      }],
+      "reference" : {
+        "reference" : "CodeSystem/tk-verification-status"
+      },
+      "name" : "Verifieringsstatus (kodsystem)",
+      "description" : "Anger om uppgifterna i en post i tjänstekatalogen är verifierade. Samma koder som NDH:s NdhVerificationStatusCS. Preliminärt förslag: vad en verifiering omfattar och vem som gör den är inte fastställt.",
+      "isExample" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "ValueSet"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "ValueSet-tk-verification-status.html"
+      }],
+      "reference" : {
+        "reference" : "ValueSet/tk-verification-status"
+      },
+      "name" : "Verifieringsstatus (värdemängd)",
+      "description" : "Värden för verifieringsstatus. Extensible-bindning: använd en kod härifrån när någon passar.",
+      "isExample" : false
+    },
+    {
+      "extension" : [{
+        "url" : "http://hl7.org/fhir/tools/StructureDefinition/resource-information",
+        "valueString" : "StructureDefinition:extension"
+      },
+      {
+        "url" : "http://hl7.org/fhir/StructureDefinition/implementationguide-page",
+        "valueUri" : "StructureDefinition-tk-endpoint-verification-status.html"
+      }],
+      "reference" : {
+        "reference" : "StructureDefinition/tk-endpoint-verification-status"
+      },
+      "name" : "Verifieringsstatus för ändpunkt",
+      "description" : "Anger om uppgifterna om ändpunkten är verifierade. Motsvarar NDH:s extension base-ext-verification-status och använder samma koder. Se REQ-END-10.",
       "isExample" : false
     },
     {

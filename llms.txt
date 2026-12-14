@@ -26,11 +26,13 @@
 
 * [Kategorier för API-specifikationer (kodsystem)](sv/CodeSystem-tk-api-specification-category.md)
 * [Säkerhetsmetoder för tekniska ändpunkter (kodsystem)](sv/CodeSystem-tk-endpoint-security-method.md)
+* [Verifieringsstatus (kodsystem)](sv/CodeSystem-tk-verification-status.md)
 
 ### ValueSets
 
 * [Kategorier för API-specifikationer](sv/ValueSet-tk-api-specification-category.md)
 * [Säkerhetsmetoder för tekniska ändpunkter](sv/ValueSet-tk-endpoint-security-method.md)
+* [Verifieringsstatus (värdemängd)](sv/ValueSet-tk-verification-status.md)
 
 ### Resource Profiles
 
@@ -49,8 +51,11 @@
 * [Referens till källa](sv/StructureDefinition-tk-api-specification-source-reference.md)
 * [Ansvarig organisation (strukturerad referens)](sv/StructureDefinition-tk-capabilitystatement-responsible-organization.md)
 * [URL till auktorisationsserver](sv/StructureDefinition-tk-endpoint-authorization-server-url.md)
+* [Aktör (payload actor)](sv/StructureDefinition-tk-endpoint-payload-actor.md)
 * [Stödd specifikation (payload profile)](sv/StructureDefinition-tk-endpoint-payload-profile.md)
+* [Rangordning](sv/StructureDefinition-tk-endpoint-rank.md)
 * [Säkerhetsmetod](sv/StructureDefinition-tk-endpoint-security-method.md)
+* [Verifieringsstatus för ändpunkt](sv/StructureDefinition-tk-endpoint-verification-status.md)
 
 ### ActorDefinitions
 
@@ -78,6 +83,7 @@
 
 * [CapabilityStatement: instantiates](sv/SearchParameter-tk-capabilitystatement-instantiates.md)
 * [CapabilityStatement: kind](sv/SearchParameter-tk-capabilitystatement-kind.md)
+* [Endpoint: actor](sv/SearchParameter-tk-endpoint-actor.md)
 * [Endpoint: implements](sv/SearchParameter-tk-endpoint-implements.md)
 * [Endpoint: listed-by](sv/SearchParameter-tk-endpoint-listed-by.md)
 
@@ -89,6 +95,7 @@
 
 * [TKAPIInstanceExample (CapabilityStatement)](sv/CapabilityStatement-TKAPIInstanceExample.md)
 * [Patientinformation (Inera FHIR IG) (CapabilityStatement)](sv/CapabilityStatement-TKAPISpecificationCapabilityExample.md)
+* [Exempelregionens patientinformation enligt EU Health Data API (Endpoint)](sv/Endpoint-TKEndpointEuApiExample.md)
 * [Exempelregionens patientinformations-API (Endpoint)](sv/Endpoint-TKEndpointExample.md)
 * [TKOperationOutcomeExample (OperationOutcome)](sv/OperationOutcome-TKOperationOutcomeExample.md)
 * [Exempelregionen (Organization)](sv/Organization-TKOrganizationExample.md)
