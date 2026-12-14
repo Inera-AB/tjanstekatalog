@@ -94,6 +94,6 @@ egen resurs med egen identitet och egen giltighetsperiod — se
 * extension[period] ^mapping.map = "REQ-MDL-6"
 
 Invariant: tk-canonical-versioned
-Description: "Referensen till API-specifikationen anger version: url|version, t.ex. https://example.org/spec|1.0.0."
+Description: "Den kanoniska referensen anger version: url|version, t.ex. https://example.org/spec|1.0.0."
 Expression: "matches('^[^|]+[|][^|]+$')"
 Severity: #error

@@ -113,6 +113,10 @@ Description: "CapabilityStatement för tjänstekatalogens administrativa API (se
 * rest[=].resource[=].searchParam[=].definition = Canonical(TKEndpointImplements)
 * rest[=].resource[=].searchParam[=].type = #reference
 * rest[=].resource[=].searchParam[=].documentation = "Sök ändpunkter efter stödd interoperabilitetsspecifikation, som kanonisk URL (alla versioner) eller `url|version` (endast den versionen). Se SearchParameter-tk-endpoint-implements.html och REQ-SRCH-6."
+* rest[=].resource[=].searchParam[+].name = "actor"
+* rest[=].resource[=].searchParam[=].definition = Canonical(TKEndpointActor)
+* rest[=].resource[=].searchParam[=].type = #reference
+* rest[=].resource[=].searchParam[=].documentation = "Sök ändpunkter efter aktör i en interoperabilitetsspecifikation (ActorDefinition eller CapabilityStatement), som kanonisk URL (alla versioner) eller `url|version` (endast den versionen). Se SearchParameter-tk-endpoint-actor.html, REQ-SRCH-6 och REQ-SRCH-10."
 * rest[=].resource[=].searchParam[+].name = "_id"
 * rest[=].resource[=].searchParam[=].definition = "http://hl7.org/fhir/SearchParameter/Resource-id"
 * rest[=].resource[=].searchParam[=].type = #token

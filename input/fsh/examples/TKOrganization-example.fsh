@@ -2,7 +2,7 @@ Instance: TKOrganizationExample
 InstanceOf: TKOrganization
 Usage: #example
 Title: "Exempel: organisation i tjänstekatalogen"
-Description: "Exempel på en organisation som listar (\"har\") en ändpunkt i tjänstekatalogen."
+Description: "Exempel på en organisation som listar (\"har\") två ändpunkter för samma patientinformation i tjänstekatalogen, rangordnade med TKEndpointRank."
 
 * name = "Exempelregionen"
 * identifier[hsaId].system = $hsaid
@@ -10,6 +10,7 @@ Description: "Exempel på en organisation som listar (\"har\") en ändpunkt i tj
 * identifier[organisationsnummer].system = $organisationsnummer
 * identifier[organisationsnummer].value = "2321000016"
 * endpoint[0] = Reference(TKEndpointExample)
+* endpoint[+] = Reference(TKEndpointEuApiExample)
 
 Instance: TKOrganizationUnitExample
 InstanceOf: TKOrganization
